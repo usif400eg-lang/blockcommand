@@ -1,0 +1,222 @@
+[
+  {
+    "name": "summon",
+    "aliases": [],
+    "category": "entity",
+    "edition": "java",
+    "minVersion": "1.13",
+    "maxVersion": "latest",
+    "permissionLevel": 2,
+    "description": "Summons an entity (mob, projectile, marker, display entity) at a position with optional NBT data.",
+    "syntax": [
+      "/summon <entity> [<pos>] [<nbt>]"
+    ],
+    "arguments": [
+      {
+        "name": "entity",
+        "type": "Entity ID",
+        "required": true,
+        "description": "Namespaced entity type (e.g. minecraft:zombie, minecraft:armor_stand, minecraft:marker, minecraft:block_display)."
+      },
+      {
+        "name": "pos",
+        "type": "Coordinates (x y z)",
+        "required": false,
+        "description": "Position where entity spawns. Defaults to executor position ~ ~ ~."
+      },
+      {
+        "name": "nbt",
+        "type": "SNBT Compound",
+        "required": false,
+        "description": "Compound NBT tags customizing health, equipment, motion, tags, custom name, etc."
+      }
+    ],
+    "subcommands": [],
+    "examples": [
+      {
+        "command": "/summon minecraft:lightning_bolt ~ ~ ~",
+        "description": "Summons a lightning strike at current location."
+      },
+      {
+        "command": "/summon minecraft:zombie ~ ~ ~ {CustomName:'\"Boss Zombie\"',CustomNameVisible:1b,Health:100f,Attributes:[{Name:\"generic.max_health\",Base:100f}]}",
+        "description": "Summons a custom boss zombie with 100 HP."
+      },
+      {
+        "command": "/summon minecraft:armor_stand ~ ~ ~ {ShowArms:1b,NoBasePlate:1b,Invisible:1b,Tags:[\"hologram\"]}",
+        "description": "Summons an invisible armor stand with arms for custom display tags."
+      }
+    ],
+    "notes": [
+      "Entity SNBT tags `{...}` are still used in `/summon` even in 1.20.5+ (item components apply inside item tags `components: { ... }`)."
+    ],
+    "commonMistakes": [
+      "Forgetting to increase `generic.max_health` attribute when setting high `Health` tag.",
+      "Spawning player entity directly (players cannot be spawned with `/summon`, only NPCs/mobs/markers)."
+    ],
+    "related": ["kill", "data", "attribute", "ride"]
+  },
+  {
+    "name": "damage",
+    "aliases": [],
+    "category": "entity",
+    "edition": "java",
+    "minVersion": "1.19.4",
+    "maxVersion": "latest",
+    "permissionLevel": 2,
+    "description": "Applies a specified amount and type of damage to target entities.",
+    "syntax": [
+      "/damage <target> <amount> [<damageType>] [at <location>]",
+      "/damage <target> <amount> [<damageType>] [by <damager>] [from <source>]"
+    ],
+    "arguments": [
+      {
+        "name": "target",
+        "type": "Entity",
+        "required": true,
+        "description": "Target entity to inflict damage upon."
+      },
+      {
+        "name": "amount",
+        "type": "Float",
+        "required": true,
+        "description": "Damage amount in half-hearts (e.g. 10.0 = 5 full hearts)."
+      },
+      {
+        "name": "damageType",
+        "type": "Damage Type ID",
+        "required": false,
+        "description": "Damage type registry ID (e.g. minecraft:magic, minecraft:freeze, minecraft:fall, minecraft:in_fire, minecraft:player_attack)."
+      },
+      {
+        "name": "damager",
+        "type": "Entity",
+        "required": false,
+        "description": "The entity directly causing the damage."
+      }
+    ],
+    "subcommands": [],
+    "examples": [
+      {
+        "command": "/damage @p 10 minecraft:magic",
+        "description": "Inflicts 10 magic damage (5 hearts, bypasses armor) to nearest player."
+      },
+      {
+        "command": "/damage @e[type=zombie] 5 minecraft:freeze",
+        "description": "Deals powder snow freezing damage to zombies."
+      }
+    ],
+    "notes": [
+      "Introduced in Java 1.19.4 to replace cumbersome wither/harming potion hacks."
+    ],
+    "commonMistakes": [
+      "Attempting to use on versions prior to 1.19.4."
+    ],
+    "related": ["kill", "effect", "attribute"]
+  },
+  {
+    "name": "ride",
+    "aliases": [],
+    "category": "entity",
+    "edition": "java",
+    "minVersion": "1.19.4",
+    "maxVersion": "latest",
+    "permissionLevel": 2,
+    "description": "Forces an entity to mount or dismount another entity.",
+    "syntax": [
+      "/ride <target> mount <vehicle>",
+      "/ride <target> dismount"
+    ],
+    "arguments": [
+      {
+        "name": "target",
+        "type": "Entity",
+        "required": true,
+        "description": "Entity that will ride (passenger)."
+      },
+      {
+        "name": "vehicle",
+        "type": "Entity",
+        "required": false,
+        "description": "Entity to be ridden (mount)."
+      }
+    ],
+    "subcommands": [
+      {"name": "mount", "description": "Mounts target onto vehicle."},
+      {"name": "dismount", "description": "Dismounts target from current vehicle."}
+    ],
+    "examples": [
+      {
+        "command": "/ride @s mount @e[type=pig,limit=1,sort=nearest]",
+        "description": "Forces yourself to ride the nearest pig."
+      },
+      {
+        "command": "/ride @s dismount",
+        "description": "Forces player off any vehicle."
+      }
+    ],
+    "notes": ["Cannot create cyclic ride graphs (e.g. A rides B while B rides A)."],
+    "commonMistakes": ["Targeting multiple entities when vehicle selector returns more than 1."],
+    "related": ["summon", "teleport"]
+  },
+  {
+    "name": "attribute",
+    "aliases": [],
+    "category": "entity",
+    "edition": "java",
+    "minVersion": "1.16",
+    "maxVersion": "latest",
+    "permissionLevel": 2,
+    "description": "Queries, modifies, or resets entity attribute values and modifiers.",
+    "syntax": [
+      "/attribute <target> <attribute> get [<scale>]",
+      "/attribute <target> <attribute> base get [<scale>]",
+      "/attribute <target> <attribute> base set <value>",
+      "/attribute <target> <attribute> modifier add <id> <value> (add_value|add_multiplied_base|add_multiplied_total)",
+      "/attribute <target> <attribute> modifier remove <id>",
+      "/attribute <target> <attribute> modifier value get <id> [<scale>]"
+    ],
+    "arguments": [
+      {
+        "name": "target",
+        "type": "Entity",
+        "required": true,
+        "description": "Target entity to inspect or alter."
+      },
+      {
+        "name": "attribute",
+        "type": "Attribute ID",
+        "required": true,
+        "description": "Attribute name (e.g. minecraft:generic.max_health, minecraft:generic.movement_speed, minecraft:generic.attack_damage, minecraft:player.block_break_speed [1.21+])."
+      },
+      {
+        "name": "value",
+        "type": "Double",
+        "required": true,
+        "description": "Attribute base value."
+      }
+    ],
+    "subcommands": [
+      {"name": "get", "description": "Returns total value after all modifiers."},
+      {"name": "base set", "description": "Sets raw base value."},
+      {"name": "modifier add", "description": "Adds a temporary or named modifier."},
+      {"name": "modifier remove", "description": "Removes a named modifier."}
+    ],
+    "examples": [
+      {
+        "command": "/attribute @p minecraft:generic.max_health base set 40",
+        "description": "Increases nearest player maximum health to 40 (20 hearts)."
+      },
+      {
+        "command": "/attribute @s minecraft:generic.movement_speed base set 0.2",
+        "description": "Sets movement speed to 0.2 (twice standard speed)."
+      }
+    ],
+    "notes": [
+      "In 1.21+, modifier IDs switched from UUID strings to namespaced identifiers (e.g. `minecraft:speed_boost`)."
+    ],
+    "commonMistakes": [
+      "Setting max_health base without healing the player after (Health stays at previous level until healed)."
+    ],
+    "related": ["effect", "data", "damage"]
+  }
+]

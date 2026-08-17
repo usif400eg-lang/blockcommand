@@ -1,0 +1,229 @@
+[
+  {
+    "name": "data",
+    "aliases": [],
+    "category": "data",
+    "edition": "java",
+    "minVersion": "1.13",
+    "maxVersion": "latest",
+    "permissionLevel": 2,
+    "description": "Reads, modifies, gets, merges, or removes NBT data of block entities, entities, or command storages.",
+    "syntax": [
+      "/data get (block <pos>|entity <target>|storage <source>) [<path>] [<scale>]",
+      "/data merge (block <pos>|entity <target>|storage <target>) <nbt>",
+      "/data modify (block <pos>|entity <target>|storage <target>) <targetPath> (append|insert <index>|merge|prepend|set) (from|value|string) ..."
+    ],
+    "arguments": [
+      {
+        "name": "targetType",
+        "type": "Enum",
+        "required": true,
+        "description": "block, entity, or storage."
+      }
+    ],
+    "subcommands": [
+      {"name": "get", "description": "Returns raw NBT tag or scalar value."},
+      {"name": "merge", "description": "Merges new compound NBT onto target."},
+      {"name": "modify", "description": "Powerful in-place mutation, array manipulation, and deep path copy."},
+      {"name": "remove", "description": "Deletes specific NBT path."}
+    ],
+    "examples": [
+      {
+        "command": "/data get entity @s SelectedItem",
+        "description": "Prints full NBT and components of currently held item."
+      },
+      {
+        "command": "/data merge entity @e[type=zombie,limit=1] {NoAI:1b}",
+        "description": "Disables AI for the nearest zombie."
+      },
+      {
+        "command": "/data modify storage my_pack:cache PlayerList set from entity @a UUID",
+        "description": "Stores UUIDs of all players into custom command storage."
+      }
+    ],
+    "notes": [
+      "Player NBT cannot be directly modified with `/data merge entity` for safety reasons; modify player via items, attributes, effects, or scoreboard."
+    ],
+    "commonMistakes": [
+      "Trying to use `/data merge entity @p` (Minecraft forbids direct player entity NBT modification)."
+    ],
+    "related": ["execute", "tag", "loot"]
+  },
+  {
+    "name": "datapack",
+    "aliases": [],
+    "category": "data",
+    "edition": "java",
+    "minVersion": "1.13",
+    "maxVersion": "latest",
+    "permissionLevel": 2,
+    "description": "Controls loaded datapacks on the server.",
+    "syntax": [
+      "/datapack (enable|disable|list) ..."
+    ],
+    "arguments": [],
+    "subcommands": [
+      {"name": "list [available|enabled]", "description": "Lists installed datapacks."},
+      {"name": "enable <name> [first|last|before <existing>|after <existing>]", "description": "Enables and orders pack."},
+      {"name": "disable <name>", "description": "Disables an active pack."}
+    ],
+    "examples": [
+      {
+        "command": "/datapack list",
+        "description": "Lists all active and available datapacks."
+      },
+      {
+        "command": "/datapack enable \"file/custom_pack.zip\"",
+        "description": "Enables custom datapack file."
+      }
+    ],
+    "notes": ["Run `/reload` after adding new datapacks into the world folder."],
+    "commonMistakes": ["Forgetting quotation marks when pack folder contains spaces."],
+    "related": ["function"]
+  },
+  {
+    "name": "function",
+    "aliases": [],
+    "category": "data",
+    "edition": "java",
+    "minVersion": "1.13",
+    "maxVersion": "latest",
+    "permissionLevel": 2,
+    "description": "Executes a list of commands defined in a mcfunction file within a datapack.",
+    "syntax": [
+      "/function <name> [with (block <pos>|entity <target>|storage <source>) [<path>]]",
+      "/function <name> [arguments <nbt>]"
+    ],
+    "arguments": [
+      {
+        "name": "name",
+        "type": "Namespaced Function ID",
+        "required": true,
+        "description": "Namespaced function path (e.g. `mypack:systems/init`)."
+      }
+    ],
+    "subcommands": [],
+    "examples": [
+      {
+        "command": "/function custom:start_game",
+        "description": "Runs the start_game function script."
+      },
+      {
+        "command": "/function math:calculate with storage math:inputs",
+        "description": "Runs function with macro compound parameters (1.20.2+ feature)."
+      }
+    ],
+    "notes": [
+      "In 1.20.2+, Macro functions allow passing dynamic arguments using `with`."
+    ],
+    "commonMistakes": [
+      "Not reloading after modifying .mcfunction files on disk."
+    ],
+    "related": ["schedule", "return", "datapack"]
+  },
+  {
+    "name": "tag",
+    "aliases": [],
+    "category": "data",
+    "edition": "java",
+    "minVersion": "1.13",
+    "maxVersion": "latest",
+    "permissionLevel": 2,
+    "description": "Manages string tags on entities for filtering without scoreboard objectives.",
+    "syntax": [
+      "/tag <targets> (add|remove|list) [<name>]"
+    ],
+    "arguments": [
+      {
+        "name": "targets",
+        "type": "Entity",
+        "required": true,
+        "description": "Target entities to manage tags for."
+      },
+      {
+        "name": "name",
+        "type": "String",
+        "required": false,
+        "description": "Tag identifier string (e.g., in_arena, boss, vip)."
+      }
+    ],
+    "subcommands": [
+      {"name": "add <name>", "description": "Adds tag to target."},
+      {"name": "remove <name>", "description": "Removes tag from target."},
+      {"name": "list", "description": "Lists all tags on target."}
+    ],
+    "examples": [
+      {
+        "command": "/tag @p add vip",
+        "description": "Tags nearest player as 'vip'."
+      },
+      {
+        "command": "/give @a[tag=vip] minecraft:emerald 5",
+        "description": "Gives emeralds only to players with 'vip' tag."
+      }
+    ],
+    "notes": [
+      "Tags are stored in entity NBT `Tags:[\"...\"]` and persist across world reloads."
+    ],
+    "commonMistakes": [
+      "Using tags with spaces or special characters."
+    ],
+    "related": ["scoreboard", "team"]
+  },
+  {
+    "name": "execute",
+    "aliases": [],
+    "category": "execution",
+    "edition": "java",
+    "minVersion": "1.13",
+    "maxVersion": "latest",
+    "permissionLevel": 2,
+    "description": "Executes another command within a modified execution context (position, executor, rotation, dimension, conditions).",
+    "syntax": [
+      "/execute (as|at|positioned|rotated|facing|align|in|anchored|if|unless|store|summon) ... run <command>"
+    ],
+    "arguments": [
+      {
+        "name": "subclauses",
+        "type": "Execute Subclause Chain",
+        "required": true,
+        "description": "Chained modifier clauses that shape context before `run`."
+      }
+    ],
+    "subcommands": [
+      {"name": "as <targets>", "description": "Changes the executing entity (@s)."},
+      {"name": "at <targets>", "description": "Changes position, rotation, and dimension to target."},
+      {"name": "positioned (<pos>|as <target>)", "description": "Changes 3D execution coordinates."},
+      {"name": "rotated (<rot>|as <target>)", "description": "Changes pitch/yaw angles."},
+      {"name": "facing (<pos>|entity <target> [eyes|feet])", "description": "Rotates towards coordinates or entity."},
+      {"name": "in <dimension>", "description": "Changes dimension (minecraft:overworld, the_nether, the_end)."},
+      {"name": "anchored (eyes|feet)", "description": "Sets local origin point on entity."},
+      {"name": "if (entity|block|blocks|score|predicate|items|dimension)", "description": "Executes only if condition evaluates true."},
+      {"name": "unless ...", "description": "Executes only if condition evaluates false."},
+      {"name": "store (result|success) (score|block|bossbar|storage)", "description": "Stores return value into score or NBT."},
+      {"name": "summon <entity>", "description": "Summons entity and executes as new entity (1.20+)."},
+      {"name": "run <command>", "description": "Terminates chain and executes final command."}
+    ],
+    "examples": [
+      {
+        "command": "/execute as @a at @s if block ~ ~-1 ~ minecraft:diamond_block run effect give @s speed 5 1 true",
+        "description": "Grants Speed II to any player standing on a diamond block."
+      },
+      {
+        "command": "/execute at @e[type=arrow,nbt={inGround:1b}] run summon lightning_bolt ~ ~ ~",
+        "description": "Strikes lightning where arrows land."
+      },
+      {
+        "command": "/execute store result score @p Coins run clear @p diamond 0",
+        "description": "Counts how many diamonds player holds and saves count into Coins scoreboard."
+      }
+    ],
+    "notes": [
+      "`as` only changes `@s`; `at` changes the XYZ position and dimension. Most mob loops require `as @e[...] at @s`."
+    ],
+    "commonMistakes": [
+      "Using `as @a` without `at @s` when doing spatial checks like `if block ~ ~-1 ~` (without `at @s`, it checks relative to the command block origin!)."
+    ],
+    "related": ["function", "scoreboard", "data"]
+  }
+]

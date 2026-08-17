@@ -1,0 +1,294 @@
+[
+  {
+    "name": "time",
+    "aliases": [],
+    "category": "world",
+    "edition": "java",
+    "minVersion": "1.13",
+    "maxVersion": "latest",
+    "permissionLevel": 2,
+    "description": "Changes or queries the world's game time, day time, or day count.",
+    "syntax": [
+      "/time set (day|night|noon|midnight|<time>)",
+      "/time add <time>",
+      "/time query (daytime|gametime|day)"
+    ],
+    "arguments": [
+      {
+        "name": "time",
+        "type": "Integer / TimeSpec",
+        "required": true,
+        "description": "Time in ticks (0-24000), or appended with 'd' (days), 's' (seconds), 't' (ticks), or keywords (day, noon, night, midnight)."
+      }
+    ],
+    "subcommands": [
+      {"name": "set", "description": "Sets the daytime to a specific value or keyword."},
+      {"name": "add", "description": "Adds time to the current world clock."},
+      {"name": "query", "description": "Queries daytime, total gametime, or days elapsed."}
+    ],
+    "examples": [
+      {
+        "command": "/time set day",
+        "description": "Sets daytime to 1000 ticks (morning)."
+      },
+      {
+        "command": "/time set midnight",
+        "description": "Sets daytime to 18000 ticks (deep night)."
+      },
+      {
+        "command": "/time query daytime",
+        "description": "Returns current daytime tick count."
+      }
+    ],
+    "notes": [
+      "Standard values: day (1000), noon (6000), night (13000), midnight (18000)."
+    ],
+    "commonMistakes": [
+      "Forgetting that `/time set` affects daylight cycle and can alter weather timers."
+    ],
+    "related": ["gamerule", "weather"]
+  },
+  {
+    "name": "weather",
+    "aliases": [],
+    "category": "world",
+    "edition": "java",
+    "minVersion": "1.13",
+    "maxVersion": "latest",
+    "permissionLevel": 2,
+    "description": "Sets the weather conditions and duration.",
+    "syntax": [
+      "/weather (clear|rain|thunder) [<duration>]"
+    ],
+    "arguments": [
+      {
+        "name": "type",
+        "type": "Enum",
+        "required": true,
+        "description": "clear, rain, or thunder."
+      },
+      {
+        "name": "duration",
+        "type": "TimeSpec (ticks/seconds/days)",
+        "required": false,
+        "description": "Duration the weather will last (e.g. 100s, 1d, 6000t). In 1.19.3+, integer is ticks."
+      }
+    ],
+    "subcommands": [],
+    "examples": [
+      {
+        "command": "/weather clear",
+        "description": "Clears rain and storms."
+      },
+      {
+        "command": "/weather thunder 100s",
+        "description": "Starts thunderstorm lasting for 100 seconds."
+      }
+    ],
+    "notes": ["If duration is omitted, a random duration between 3 and 10 minutes is selected."],
+    "commonMistakes": ["Using numbers without unit suffix when expecting seconds."],
+    "related": ["time", "gamerule"]
+  },
+  {
+    "name": "difficulty",
+    "aliases": [],
+    "category": "world",
+    "edition": "java",
+    "minVersion": "1.13",
+    "maxVersion": "latest",
+    "permissionLevel": 2,
+    "description": "Sets the game difficulty level.",
+    "syntax": [
+      "/difficulty [peaceful|easy|normal|hard]"
+    ],
+    "arguments": [
+      {
+        "name": "difficulty",
+        "type": "Enum",
+        "required": false,
+        "description": "peaceful, easy, normal, or hard. If omitted, returns current difficulty."
+      }
+    ],
+    "subcommands": [],
+    "examples": [
+      {
+        "command": "/difficulty peaceful",
+        "description": "Despawns all hostile mobs and sets difficulty to peaceful."
+      },
+      {
+        "command": "/difficulty hard",
+        "description": "Sets world to Hard mode."
+      }
+    ],
+    "notes": ["Cannot change difficulty if world has been locked in Hardcore or locked in options."],
+    "commonMistakes": ["Using old numeric identifiers 0-3."],
+    "related": ["gamerule", "gamemode"]
+  },
+  {
+    "name": "gamerule",
+    "aliases": [],
+    "category": "world",
+    "edition": "java",
+    "minVersion": "1.13",
+    "maxVersion": "latest",
+    "permissionLevel": 2,
+    "description": "Sets or queries a gameplay rule value.",
+    "syntax": [
+      "/gamerule <rule> [<value>]"
+    ],
+    "arguments": [
+      {
+        "name": "rule",
+        "type": "Gamerule Identifier",
+        "required": true,
+        "description": "The name of the gamerule (e.g., keepInventory, doDaylightCycle, commandBlockOutput)."
+      },
+      {
+        "name": "value",
+        "type": "Boolean / Integer",
+        "required": false,
+        "description": "The new value. If omitted, queries the current value."
+      }
+    ],
+    "subcommands": [],
+    "examples": [
+      {
+        "command": "/gamerule keepInventory true",
+        "description": "Keeps player items and XP on death."
+      },
+      {
+        "command": "/gamerule doDaylightCycle false",
+        "description": "Freezes time progression."
+      },
+      {
+        "command": "/gamerule commandBlockOutput false",
+        "description": "Suppresses command block spam in chat."
+      },
+      {
+        "command": "/gamerule randomTickSpeed 3",
+        "description": "Sets random tick speed to default 3."
+      }
+    ],
+    "notes": ["Gamerules persist inside `level.dat`."],
+    "commonMistakes": ["Capitalization mistakes in gamerule names (gamerules are case-sensitive)."],
+    "related": ["difficulty", "time", "weather"]
+  },
+  {
+    "name": "setworldspawn",
+    "aliases": [],
+    "category": "world",
+    "edition": "java",
+    "minVersion": "1.13",
+    "maxVersion": "latest",
+    "permissionLevel": 2,
+    "description": "Sets the default world spawn point for new players and players without a bed.",
+    "syntax": [
+      "/setworldspawn [<pos>] [<angle>]"
+    ],
+    "arguments": [
+      {
+        "name": "pos",
+        "type": "Coordinates (x y z)",
+        "required": false,
+        "description": "Block coordinates. Defaults to executor's position."
+      },
+      {
+        "name": "angle",
+        "type": "Float (degrees)",
+        "required": false,
+        "description": "Spawn facing yaw angle."
+      }
+    ],
+    "subcommands": [],
+    "examples": [
+      {
+        "command": "/setworldspawn ~ ~ ~",
+        "description": "Sets world spawn to current position."
+      },
+      {
+        "command": "/setworldspawn 0 64 0 90",
+        "description": "Sets world spawn at 0, 64, 0 facing West."
+      }
+    ],
+    "notes": ["Gamerule `spawnRadius` defines random offset around this coordinate."],
+    "commonMistakes": ["Placing world spawn inside solid blocks or underwater."],
+    "related": ["spawnpoint", "gamerule"]
+  },
+  {
+    "name": "worldborder",
+    "aliases": [],
+    "category": "world",
+    "edition": "java",
+    "minVersion": "1.13",
+    "maxVersion": "latest",
+    "permissionLevel": 2,
+    "description": "Controls the boundary limits and warning zones of the world border.",
+    "syntax": [
+      "/worldborder set <distance> [<time>]",
+      "/worldborder add <distance> [<time>]",
+      "/worldborder center <pos>",
+      "/worldborder damage (amount|buffer) <value>",
+      "/worldborder warning (distance|time) <value>",
+      "/worldborder get"
+    ],
+    "arguments": [
+      {
+        "name": "distance",
+        "type": "Float (blocks)",
+        "required": true,
+        "description": "Diameter of the border."
+      },
+      {
+        "name": "time",
+        "type": "Integer (seconds)",
+        "required": false,
+        "description": "Time in seconds over which the border expands or shrinks smoothly."
+      }
+    ],
+    "subcommands": [
+      {"name": "set", "description": "Sets diameter of world border."},
+      {"name": "add", "description": "Expands or shrinks border by delta."},
+      {"name": "center", "description": "Sets center coordinates (x z)."},
+      {"name": "damage", "description": "Configures damage per block or safe buffer."},
+      {"name": "warning", "description": "Configures warning distance or time."},
+      {"name": "get", "description": "Displays current border width."}
+    ],
+    "examples": [
+      {
+        "command": "/worldborder center 0 0",
+        "description": "Centers world border at X:0, Z:0."
+      },
+      {
+        "command": "/worldborder set 1000 60",
+        "description": "Shrinks/grows border to 1000 blocks over 60 seconds."
+      }
+    ],
+    "notes": ["Border properties are per-dimension in Java Edition."],
+    "commonMistakes": ["Setting radius instead of diameter (value is width across)."],
+    "related": ["setworldspawn", "teleport"]
+  },
+  {
+    "name": "seed",
+    "aliases": [],
+    "category": "world",
+    "edition": "java",
+    "minVersion": "1.13",
+    "maxVersion": "latest",
+    "permissionLevel": 2,
+    "description": "Displays the world generation seed in chat.",
+    "syntax": [
+      "/seed"
+    ],
+    "arguments": [],
+    "subcommands": [],
+    "examples": [
+      {
+        "command": "/seed",
+        "description": "Shows numerical seed with click-to-copy in chat."
+      }
+    ],
+    "notes": ["Requires permission level 2 or cheat access on dedicated servers."],
+    "commonMistakes": ["Expecting to change world seed in an existing world (seed is read-only)."],
+    "related": ["locate"]
+  }
+]

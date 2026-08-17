@@ -1,0 +1,234 @@
+[
+  {
+    "id": "minecraft:speed",
+    "name": "Speed",
+    "category": "beneficial",
+    "description": "Increases walking and sprint movement speed and expands FOV.",
+    "maxAmplifier": 255,
+    "icon": "⚡"
+  },
+  {
+    "id": "minecraft:slowness",
+    "name": "Slowness",
+    "category": "harmful",
+    "description": "Decreases entity movement speed and narrows FOV.",
+    "maxAmplifier": 255,
+    "icon": "🐌"
+  },
+  {
+    "id": "minecraft:haste",
+    "name": "Haste",
+    "category": "beneficial",
+    "description": "Increases mining speed and attack animation rate.",
+    "maxAmplifier": 255,
+    "icon": "⛏️"
+  },
+  {
+    "id": "minecraft:mining_fatigue",
+    "name": "Mining Fatigue",
+    "category": "harmful",
+    "description": "Drastically reduces mining and attack speed (inflicted by Elder Guardian).",
+    "maxAmplifier": 255,
+    "icon": "🛡️"
+  },
+  {
+    "id": "minecraft:strength",
+    "name": "Strength",
+    "category": "beneficial",
+    "description": "Increases melee damage dealt (+3 damage per level in Java).",
+    "maxAmplifier": 255,
+    "icon": "💪"
+  },
+  {
+    "id": "minecraft:instant_health",
+    "name": "Instant Health",
+    "category": "beneficial",
+    "description": "Immediately heals living entities and damages undead mobs.",
+    "maxAmplifier": 255,
+    "icon": "💖"
+  },
+  {
+    "id": "minecraft:instant_damage",
+    "name": "Instant Damage",
+    "category": "harmful",
+    "description": "Immediately damages living entities and heals undead mobs.",
+    "maxAmplifier": 255,
+    "icon": "💥"
+  },
+  {
+    "id": "minecraft:jump_boost",
+    "name": "Jump Boost",
+    "category": "beneficial",
+    "description": "Increases jump height and reduces fall damage.",
+    "maxAmplifier": 255,
+    "icon": "🦘"
+  },
+  {
+    "id": "minecraft:regeneration",
+    "name": "Regeneration",
+    "category": "beneficial",
+    "description": "Restores health continuously over time.",
+    "maxAmplifier": 255,
+    "icon": "❤️"
+  },
+  {
+    "id": "minecraft:resistance",
+    "name": "Resistance",
+    "category": "beneficial",
+    "description": "Reduces all incoming damage by 20% per amplifier level (Level 5 grants complete immunity).",
+    "maxAmplifier": 255,
+    "icon": "🛡️"
+  },
+  {
+    "id": "minecraft:fire_resistance",
+    "name": "Fire Resistance",
+    "category": "beneficial",
+    "description": "Grants complete immunity to fire, lava, magma blocks, and blaze fireballs.",
+    "maxAmplifier": 255,
+    "icon": "🔥"
+  },
+  {
+    "id": "minecraft:water_breathing",
+    "name": "Water Breathing",
+    "category": "beneficial",
+    "description": "Prevents drowning underwater and increases underwater visibility.",
+    "maxAmplifier": 255,
+    "icon": "🫧"
+  },
+  {
+    "id": "minecraft:invisibility",
+    "name": "Invisibility",
+    "category": "beneficial",
+    "description": "Renders entity model invisible to other players and reduces mob detection radius.",
+    "maxAmplifier": 255,
+    "icon": "👻"
+  },
+  {
+    "id": "minecraft:night_vision",
+    "name": "Night Vision",
+    "category": "beneficial",
+    "description": "Provides full brightness everywhere in darkness and underwater.",
+    "maxAmplifier": 255,
+    "icon": "👁️"
+  },
+  {
+    "id": "minecraft:weakness",
+    "name": "Weakness",
+    "category": "harmful",
+    "description": "Decreases melee attack damage output.",
+    "maxAmplifier": 255,
+    "icon": "🥀"
+  },
+  {
+    "id": "minecraft:poison",
+    "name": "Poison",
+    "category": "harmful",
+    "description": "Deals periodic damage over time down to half a heart (cannot kill).",
+    "maxAmplifier": 255,
+    "icon": "🧪"
+  },
+  {
+    "id": "minecraft:wither",
+    "name": "Wither",
+    "category": "harmful",
+    "description": "Deals periodic damage that turns health hearts black and can kill the entity.",
+    "maxAmplifier": 255,
+    "icon": "💀"
+  },
+  {
+    "id": "minecraft:health_boost",
+    "name": "Health Boost",
+    "category": "beneficial",
+    "description": "Increases maximum base health for the duration.",
+    "maxAmplifier": 255,
+    "icon": "🧡"
+  },
+  {
+    "id": "minecraft:absorption",
+    "name": "Absorption",
+    "category": "beneficial",
+    "description": "Grants yellow temporary shield health hearts.",
+    "maxAmplifier": 255,
+    "icon": "💛"
+  },
+  {
+    "id": "minecraft:glowing",
+    "name": "Glowing",
+    "category": "neutral",
+    "description": "Highlights entity with a glowing outline visible through solid walls.",
+    "maxAmplifier": 255,
+    "icon": "✨"
+  },
+  {
+    "id": "minecraft:levitation",
+    "name": "Levitation",
+    "category": "harmful",
+    "description": "Forces target to float upward involuntarily.",
+    "maxAmplifier": 255,
+    "icon": "🎈"
+  },
+  {
+    "id": "minecraft:slow_falling",
+    "name": "Slow Falling",
+    "category": "beneficial",
+    "description": "Causes target to glide downwards slowly and negate fall damage.",
+    "maxAmplifier": 255,
+    "icon": "🪶"
+  },
+  {
+    "id": "minecraft:conduit_power",
+    "name": "Conduit Power",
+    "category": "beneficial",
+    "description": "Combines water breathing, night vision, and underwater haste.",
+    "maxAmplifier": 255,
+    "icon": "🔮"
+  },
+  {
+    "id": "minecraft:dolphins_grace",
+    "name": "Dolphins Grace",
+    "category": "beneficial",
+    "description": "Greatly increases swimming speed in water.",
+    "maxAmplifier": 255,
+    "icon": "🐬"
+  },
+  {
+    "id": "minecraft:darkness",
+    "name": "Darkness",
+    "category": "harmful",
+    "description": "Pulsates client brightness down to pitch black (Warden & Deep Dark).",
+    "maxAmplifier": 255,
+    "icon": "🌑"
+  },
+  {
+    "id": "minecraft:wind_charged",
+    "name": "Wind Charged (1.21)",
+    "category": "beneficial",
+    "description": "1.21 effect: Entity releases a wind burst explosion upon death.",
+    "maxAmplifier": 255,
+    "icon": "💨"
+  },
+  {
+    "id": "minecraft:weaving",
+    "name": "Weaving (1.21)",
+    "category": "harmful",
+    "description": "1.21 effect: Entity moves faster through cobwebs and spawns cobwebs on death.",
+    "maxAmplifier": 255,
+    "icon": "🕸️"
+  },
+  {
+    "id": "minecraft:oozing",
+    "name": "Oozing (1.21)",
+    "category": "harmful",
+    "description": "1.21 effect: Spawns two slimes upon entity death.",
+    "maxAmplifier": 255,
+    "icon": "🟢"
+  },
+  {
+    "id": "minecraft:infested",
+    "name": "Infested (1.21)",
+    "category": "harmful",
+    "description": "1.21 effect: 10% chance to spawn silverfish when taking damage.",
+    "maxAmplifier": 255,
+    "icon": "🪲"
+  }
+]

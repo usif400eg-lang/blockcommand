@@ -1,0 +1,213 @@
+[
+  {
+    "name": "tellraw",
+    "aliases": [],
+    "category": "communication",
+    "edition": "java",
+    "minVersion": "1.13",
+    "maxVersion": "latest",
+    "permissionLevel": 2,
+    "description": "Sends raw, interactive JSON-formatted chat messages to players with custom styles, click actions, and hover text.",
+    "syntax": [
+      "/tellraw <targets> <message>"
+    ],
+    "arguments": [
+      {
+        "name": "targets",
+        "type": "Entity (Player)",
+        "required": true,
+        "description": "Players receiving the chat message."
+      },
+      {
+        "name": "message",
+        "type": "JSON Text Component",
+        "required": true,
+        "description": "Structured JSON component specifying text, colors, fonts, clicks, and hovers."
+      }
+    ],
+    "subcommands": [],
+    "examples": [
+      {
+        "command": "/tellraw @a {\"text\":\"[CLICK TO CLAIM REWARD]\",\"color\":\"gold\",\"bold\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/give @s diamond 1\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":{\"text\":\"Click for 1 Diamond!\",\"color\":\"aqua\"}}}",
+        "description": "Sends an interactive clickable chat button with hover tooltip."
+      },
+      {
+        "command": "/tellraw @a [{\"text\":\"Welcome \",\"color\":\"gray\"},{\"selector\":\"@p\",\"color\":\"yellow\",\"bold\":true},{\"text\":\" to the server!\",\"color\":\"gray\"}]",
+        "description": "Displays welcome message resolving nearest player's name dynamically."
+      }
+    ],
+    "notes": [
+      "In 1.20.3+, JSON format allows strict JSON arrays and string shortcuts."
+    ],
+    "commonMistakes": [
+      "Unescaped quotes inside JSON strings.",
+      "Using legacy section sign color codes (§) instead of JSON colors."
+    ],
+    "related": ["title", "say", "msg"]
+  },
+  {
+    "name": "title",
+    "aliases": [],
+    "category": "communication",
+    "edition": "java",
+    "minVersion": "1.13",
+    "maxVersion": "latest",
+    "permissionLevel": 2,
+    "description": "Displays large animated screen titles, subtitles, and action bar text.",
+    "syntax": [
+      "/title <targets> (title|subtitle|actionbar) <title>",
+      "/title <targets> times <fadeIn> <stay> <fadeOut>",
+      "/title <targets> (clear|reset)"
+    ],
+    "arguments": [
+      {
+        "name": "targets",
+        "type": "Entity (Player)",
+        "required": true,
+        "description": "Player(s) seeing the title."
+      }
+    ],
+    "subcommands": [
+      {"name": "title <title>", "description": "Main center-screen title."},
+      {"name": "subtitle <title>", "description": "Smaller text below title."},
+      {"name": "actionbar <title>", "description": "Text displayed above hotbar."},
+      {"name": "times <fadeIn> <stay> <fadeOut>", "description": "Timing in ticks (20 ticks = 1 second)."},
+      {"name": "clear", "description": "Removes current title immediately."}
+    ],
+    "examples": [
+      {
+        "command": "/title @a times 10 70 20",
+        "description": "Sets fade in (0.5s), stay (3.5s), fade out (1s)."
+      },
+      {
+        "command": "/title @a title {\"text\":\"VICTORY!\",\"color\":\"gold\",\"bold\":true}",
+        "description": "Shows golden VICTORY title to all players."
+      },
+      {
+        "command": "/title @a actionbar {\"text\":\"Current Zone: Safe Haven\",\"color\":\"green\"}",
+        "description": "Displays zone text in actionbar."
+      }
+    ],
+    "notes": [
+      "Subtitles only appear when a main title is also sent."
+    ],
+    "commonMistakes": [
+      "Sending `/title ... subtitle` alone without sending a `/title ... title` right after."
+    ],
+    "related": ["tellraw", "bossbar"]
+  },
+  {
+    "name": "bossbar",
+    "aliases": [],
+    "category": "communication",
+    "edition": "java",
+    "minVersion": "1.13",
+    "maxVersion": "latest",
+    "permissionLevel": 2,
+    "description": "Creates and configures custom HUD boss bars at top of screen.",
+    "syntax": [
+      "/bossbar add <id> <name>",
+      "/bossbar set <id> (color|max|name|players|style|value|visible) ...",
+      "/bossbar get <id> (max|players|value|visible)",
+      "/bossbar remove <id>",
+      "/bossbar list"
+    ],
+    "arguments": [
+      {
+        "name": "id",
+        "type": "Namespaced ID",
+        "required": true,
+        "description": "Identifier for bossbar (e.g., custom:timer, custom:boss_hp)."
+      }
+    ],
+    "subcommands": [
+      {"name": "add", "description": "Creates boss bar with JSON display name."},
+      {"name": "set players <targets>", "description": "Specifies who can see the bar."},
+      {"name": "set value <value>", "description": "Sets current fill value."},
+      {"name": "set color (blue|green|pink|purple|red|white|yellow)", "description": "Sets bar tint."}
+    ],
+    "examples": [
+      {
+        "command": "/bossbar add custom:timer {\"text\":\"Time Remaining\",\"color\":\"aqua\"}",
+        "description": "Creates a new custom bossbar."
+      },
+      {
+        "command": "/bossbar set custom:timer players @a",
+        "description": "Displays bossbar to all players."
+      },
+      {
+        "command": "/bossbar set custom:timer value 50",
+        "description": "Sets progress value to 50%."
+      }
+    ],
+    "notes": [
+      "Values can be linked directly with scoreboard scores using `/execute store result bossbar ... value run ...`."
+    ],
+    "commonMistakes": [
+      "Creating a bossbar without setting players (`/bossbar set <id> players @a`), resulting in nobody seeing it."
+    ],
+    "related": ["title", "execute", "scoreboard"]
+  },
+  {
+    "name": "say",
+    "aliases": [],
+    "category": "communication",
+    "edition": "java",
+    "minVersion": "1.13",
+    "maxVersion": "latest",
+    "permissionLevel": 2,
+    "description": "Broadcasts a plain message to all players.",
+    "syntax": [
+      "/say <message>"
+    ],
+    "arguments": [
+      {
+        "name": "message",
+        "type": "Plain Text / Selectors",
+        "required": true,
+        "description": "Message to broadcast. Selectors like @p will be resolved."
+      }
+    ],
+    "subcommands": [],
+    "examples": [
+      {
+        "command": "/say Welcome @p to the server!",
+        "description": "Broadcasts message with executor prefix [Server] or entity name."
+      }
+    ],
+    "notes": ["Resolves selectors `@a`, `@p` inside text."],
+    "commonMistakes": ["Using for styled text instead of `/tellraw`."],
+    "related": ["tellraw", "msg"]
+  },
+  {
+    "name": "msg",
+    "aliases": ["tell", "w"],
+    "category": "communication",
+    "edition": "java",
+    "minVersion": "1.13",
+    "maxVersion": "latest",
+    "permissionLevel": 0,
+    "description": "Sends a private direct whisper to one or more players.",
+    "syntax": [
+      "/msg <targets> <message>"
+    ],
+    "arguments": [
+      {
+        "name": "targets",
+        "type": "Entity (Player)",
+        "required": true,
+        "description": "Recipient player(s)."
+      }
+    ],
+    "subcommands": [],
+    "examples": [
+      {
+        "command": "/msg @p Hey, check out coordinates 100 64 200!",
+        "description": "Sends private whisper to nearest player."
+      }
+    ],
+    "notes": ["Available to all players (permission 0)."],
+    "commonMistakes": ["Whispering to entity selectors that target non-players."],
+    "related": ["say", "tellraw"]
+  }
+]

@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- SEO & Meta Tags -->
+  <title>بلوك كوماند — موسوعة ومولد أوامر ماينكرافت | BlockCommand</title>
+  <meta name="title" content="بلوك كوماند — موسوعة ومولد أوامر ماينكرافت">
+  <meta name="description" content="موسوعة شاملة ومولد مرئي لأوامر ماينكرافت جافا 1.21 Tricky Trials، توليد مكونات العناصر، سلاسل execute، وسكوربورد تفاعلي بالكامل باللغتين العربية والإنجليزية.">
+  <meta name="keywords" content="ماينكرافت, أوامر ماينكرافت, مولد أوامر ماينكرافت, ماينكرافت 1.21, minecraft commands, blockcommand, tellraw, scoreboard, summon">
+  <meta name="theme-color" content="#10b981">
+  <meta name="author" content="BlockCommand">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="BlockCommand — Minecraft Command Encyclopedia & Generator">
+  <meta property="og:description" content="منصة متقدمة لأوامر ماينكرافت ومولدات العناصر الذكية.">
+  <meta property="og:image" content="assets/logo.svg">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+  <!-- Fonts (Arabic & English & Monospace) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&family=Fira+Code:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body class="rtl-mode">
+  <div id="app-layout">
+    
+    <!-- Top Site Header -->
+    <header class="site-header">
+      <div class="header-inner">
+        <!-- Logo & Brand -->
+        <a href="#home" class="brand-wrapper">
+          <img src="assets/logo.svg" alt="BlockCommand Logo" class="brand-logo">
+          <div class="brand-text">
+            <span class="brand-name" data-i18n="brand_name">بلوك كوماند</span>
+            <span class="brand-tag" data-i18n="brand_tag">موسوعة ومولد الأوامر</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Menu -->
+        <nav>
+          <ul class="nav-menu">
+            <li><a href="#home" class="nav-link"><span data-i18n="nav_home">الرئيسية</span></a></li>
+            <li><a href="#commands" class="nav-link"><span data-i18n="nav_commands">موسوعة الأوامر</span></a></li>
+            <li><a href="#generator" class="nav-link"><span data-i18n="nav_generator">المولدات</span></a></li>
+            <li><a href="#builders/execute" class="nav-link"><span data-i18n="nav_builders">المولدات المرئية</span></a></li>
+            <li><a href="#examples" class="nav-link"><span data-i18n="nav_examples">أمثلة جاهزة</span></a></li>
+            <li><a href="#validator" class="nav-link"><span data-i18n="nav_validator">فاحص الأوامر</span></a></li>
+          </ul>
+        </nav>
+
+        <!-- Header Actions -->
+        <div class="header-actions">
+          <button id="search-trigger-btn" class="search-trigger-btn" title="Search (Ctrl + K)">
+            <span style="color: var(--accent-emerald);">🔍</span>
+            <span data-i18n="search_btn">بحث</span>
+            <kbd class="kbd-shortcut">Ctrl K</kbd>
+          </button>
+
+          <!-- Language Switcher Button -->
+          <button id="lang-toggle-btn" class="btn-lang" title="Switch Language">
+            <span>🌐</span>
+            <span data-i18n="lang_name">English</span>
+          </button>
+
+          <!-- Version Selector -->
+          <div class="version-select-wrapper">
+            <select id="global-version-select" class="version-select" aria-label="Select Version">
+              <option value="java:1.21.x">Java 1.21.x (الأحدث)</option>
+              <option value="java:1.20.x">Java 1.20.x</option>
+            </select>
+            <span class="version-select-icon">▼</span>
+          </div>
+
+          <!-- Theme Toggle -->
+          <button id="theme-toggle-btn" class="btn-icon" title="Toggle theme">☀️</button>
+          
+          <button id="mobile-drawer-toggle" class="btn-icon mobile-menu-toggle" aria-label="Open Menu">☰</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Mobile Drawer -->
+    <div id="mobile-drawer" class="mobile-drawer">
+      <a href="#home" class="mobile-nav-link">🏠 <span data-i18n="nav_home">الرئيسية</span></a>
+      <a href="#commands" class="mobile-nav-link">📖 <span data-i18n="nav_commands">موسوعة الأوامر</span></a>
+      <a href="#generator" class="mobile-nav-link">⚙️ <span data-i18n="nav_generator">مولد الأوامر</span></a>
+      <a href="#builders/execute" class="mobile-nav-link">⚡ <span data-i18n="bento_execute_title">مخطط Execute</span></a>
+      <a href="#tools/give" class="mobile-nav-link">🗡️ <span data-i18n="bento_give_title">مولد عناصر 1.21</span></a>
+      <a href="#builders/summon" class="mobile-nav-link">🧟 <span data-i18n="bento_summon_title">مولد الكائنات والزعماء</span></a>
+      <a href="#builders/tellraw" class="mobile-nav-link">💬 <span data-i18n="bento_tellraw_title">مصمم رسائل Tellraw</span></a>
+      <a href="#builders/scoreboard" class="mobile-nav-link">📊 <span data-i18n="bento_scoreboard_title">أنظمة Scoreboard</span></a>
+      <a href="#gamerules" class="mobile-nav-link">📜 Gamerules</a>
+      <a href="#effects" class="mobile-nav-link">🧪 Effects</a>
+      <a href="#enchantments" class="mobile-nav-link">✨ Enchantments</a>
+      <a href="#entities" class="mobile-nav-link">👾 Entities</a>
+      <a href="#examples" class="mobile-nav-link">💡 <span data-i18n="nav_examples">أمثلة جاهزة</span></a>
+      <a href="#validator" class="mobile-nav-link">✅ <span data-i18n="nav_validator">فاحص الأوامر</span></a>
+      <a href="#favorites" class="mobile-nav-link">★ المفضلة</a>
+      <a href="#history" class="mobile-nav-link">🕒 التاريخ</a>
+      <a href="#collections" class="mobile-nav-link">📁 المجموعات</a>
+      <a href="#about" class="mobile-nav-link">ℹ️ <span data-i18n="nav_about">عن المنصة</span></a>
+    </div>
+
+    <!-- Main Workspace Container -->
+    <div class="main-container">
+      <!-- Left Sidebar Navigation -->
+      <aside class="sidebar">
+        <div class="glass-panel sidebar-card">
+          <div class="sidebar-heading">
+            <span data-i18n="nav_home">الأقسام الرئيسية</span>
+          </div>
+          <ul class="sidebar-list">
+            <li><a href="#home" class="sidebar-item-btn"><span>🏠 <span data-i18n="nav_home">الرئيسية</span></span></a></li>
+            <li><a href="#commands" class="sidebar-item-btn"><span>📖 <span data-i18n="nav_commands">موسوعة الأوامر</span></span></a></li>
+            <li><a href="#generator" class="sidebar-item-btn"><span>⚙️ <span data-i18n="nav_generator">مولد الأوامر</span></span></a></li>
+            <li><a href="#examples" class="sidebar-item-btn"><span>💡 <span data-i18n="nav_examples">أمثلة وأنظمة</span></span></a></li>
+            <li><a href="#validator" class="sidebar-item-btn"><span>✅ <span data-i18n="nav_validator">فاحص الصياغة</span></span></a></li>
+          </ul>
+        </div>
+
+        <div class="glass-panel sidebar-card">
+          <div class="sidebar-heading">
+            <span data-i18n="nav_builders">المولدات المرئية</span>
+          </div>
+          <ul class="sidebar-list">
+            <li><a href="#builders/execute" class="sidebar-item-btn"><span>⚡ مخطط Execute</span></a></li>
+            <li><a href="#tools/give" class="sidebar-item-btn"><span>🗡️ عناصر 1.21 (/give)</span></a></li>
+            <li><a href="#builders/summon" class="sidebar-item-btn"><span>🧟 استدعاء الوحوش</span></a></li>
+            <li><a href="#builders/selector" class="sidebar-item-btn"><span>🎯 مصمم Selectors</span></a></li>
+            <li><a href="#builders/tellraw" class="sidebar-item-btn"><span>💬 رسائل Tellraw</span></a></li>
+            <li><a href="#builders/scoreboard" class="sidebar-item-btn"><span>📊 لوحة Scoreboard</span></a></li>
+            <li><a href="#tools/effect" class="sidebar-item-btn"><span>🧪 التأثيرات والجرعات</span></a></li>
+            <li><a href="#tools/teleport" class="sidebar-item-btn"><span>🌀 النقل الآني (/tp)</span></a></li>
+            <li><a href="#tools/setblock" class="sidebar-item-btn"><span>🧱 وضع بلوك (Setblock)</span></a></li>
+            <li><a href="#tools/fill" class="sidebar-item-btn"><span>📦 ملء مساحات (Fill)</span></a></li>
+          </ul>
+        </div>
+
+        <div class="glass-panel sidebar-card">
+          <div class="sidebar-heading">
+            <span data-i18n="nav_databases">قواعد البيانات</span>
+          </div>
+          <ul class="sidebar-list">
+            <li><a href="#gamerules" class="sidebar-item-btn"><span>📜 قواعد اللعبة (Gamerules)</span></a></li>
+            <li><a href="#effects" class="sidebar-item-btn"><span>✨ التأثيرات (Effects)</span></a></li>
+            <li><a href="#enchantments" class="sidebar-item-btn"><span>🔮 التطويرات (Enchantments)</span></a></li>
+            <li><a href="#entities" class="sidebar-item-btn"><span>👾 الكائنات (Entities)</span></a></li>
+          </ul>
+        </div>
+
+        <div class="glass-panel sidebar-card">
+          <div class="sidebar-heading">
+            <span data-i18n="nav_workbench">مساحة العمل</span>
+          </div>
+          <ul class="sidebar-list">
+            <li><a href="#favorites" class="sidebar-item-btn"><span>★ المفضلة المحفوظة</span></a></li>
+            <li><a href="#history" class="sidebar-item-btn"><span>🕒 سجل النسخ الأخير</span></a></li>
+            <li><a href="#collections" class="sidebar-item-btn"><span>📁 المجموعات المخصصة</span></a></li>
+          </ul>
+        </div>
+      </aside>
+
+      <!-- Dynamic Content Mount View Area -->
+      <main class="content-area" id="main-content-view" role="main">
+        <!-- Injected dynamically by Router -->
+      </main>
+    </div>
+
+    <!-- Global Search Modal (Ctrl+K) -->
+    <div id="search-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+      <div class="search-modal">
+        <div class="search-input-wrapper">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="search-modal-input" class="search-modal-input" placeholder="ابحث في الأوامر، المولدات، التأثيرات، أو الأدوات..." autocomplete="off">
+        </div>
+        <ul id="search-results-list" class="search-results-list"></ul>
+        <div class="search-modal-footer">
+          <div><kbd class="kbd-shortcut">↑</kbd> <kbd class="kbd-shortcut">↓</kbd> للتنقل &bull; <kbd class="kbd-shortcut">Enter</kbd> للاختيار</div>
+          <div><kbd class="kbd-shortcut">ESC</kbd> للإغلاق</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Notifications Container -->
+    <div id="toast-container"></div>
+
+    <!-- Footer -->
+    <footer style="border-top: 1px solid var(--border-subtle); padding: 2rem 1.25rem; margin-top: auto; text-align: center; font-size: 0.9rem; color: var(--text-muted); background: rgba(7, 10, 18, 0.88);">
+      <p><strong>بلوك كوماند (BLOCKCOMMAND)</strong> — استكشف. ابنِ. افهم. احترف أوامر ماينكرافت.</p>
+      <p style="margin-top: 0.4rem; font-size: 0.8rem;">هذا المشروع ليس منتجاً رسمياً من Mojang أو Microsoft.</p>
+    </footer>
+
+  </div>
+
+  <!-- JavaScript Modules (Loaded in proper dependency sequence) -->
+  <script src="js/i18n.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/toast.js"></script>
+  <script src="js/clipboard.js"></script>
+  <script src="js/modal.js"></script>
+  <script src="js/version.js"></script>
+  <script src="js/validator.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/selectors.js"></script>
+  <script src="js/summon.js"></script>
+  <script src="js/scoreboard.js"></script>
+  <script src="js/tellraw.js"></script>
+  <script src="js/tools/give.js"></script>
+  <script src="js/tools/effect.js"></script>
+  <script src="js/tools/teleport.js"></script>
+  <script src="js/tools/setblock.js"></script>
+  <script src="js/tools/fill.js"></script>
+  <script src="js/tools/execute.js"></script>
+  <script src="js/encyclopedia.js"></script>
+  <script src="js/generator.js"></script>
+  <script src="js/router.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

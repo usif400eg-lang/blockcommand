@@ -1,0 +1,65 @@
+{
+  "defaultVersion": "1.21.x",
+  "defaultEdition": "java",
+  "editions": [
+    {
+      "id": "java",
+      "name": "Java Edition",
+      "status": "supported",
+      "versions": [
+        {
+          "id": "1.21.x",
+          "name": "1.21 Tricky Trials",
+          "releaseYear": "2024",
+          "isLatest": true,
+          "features": [
+            "Item Components syntax ([custom_name='...', enchantments={...}])",
+            "Mace & Wind Charge mechanics",
+            "Crafter block & trial spawners",
+            "Sub-command updates in /attribute and /damage"
+          ]
+        },
+        {
+          "id": "1.20.x",
+          "name": "1.20 Trails & Tales",
+          "releaseYear": "2023",
+          "isLatest": false,
+          "features": [
+            "NBT-based item syntax ({display:{Name:...}})",
+            "/damage command introduced",
+            "/fillbiome and /ride commands",
+            "Display entities (block_display, item_display, text_display)"
+          ]
+        },
+        {
+          "id": "1.19.x",
+          "name": "1.19 The Wild Update",
+          "releaseYear": "2022",
+          "isLatest": false,
+          "features": [
+            "Allay, Warden, Frog entities",
+            "Darkness effect",
+            "Sculk sensor vibration listener tags"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bedrock",
+      "name": "Bedrock Edition (Coming Soon)",
+      "status": "planned",
+      "versions": [
+        {
+          "id": "1.21.x",
+          "name": "1.21.x Bedrock",
+          "releaseYear": "2024",
+          "isLatest": true,
+          "features": [
+            "Bedrock JSON component structure",
+            "/dialogue, /camera, /hud commands"
+          ]
+        }
+      ]
+    }
+  ]
+}

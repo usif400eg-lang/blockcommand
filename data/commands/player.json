@@ -1,0 +1,518 @@
+[
+  {
+    "name": "give",
+    "aliases": [],
+    "category": "player",
+    "edition": "java",
+    "minVersion": "1.13",
+    "maxVersion": "latest",
+    "permissionLevel": 2,
+    "description": "Gives an item directly to one or more players.",
+    "syntax": [
+      "/give <targets> <item> [<count>]"
+    ],
+    "arguments": [
+      {
+        "name": "targets",
+        "type": "Entity (Player)",
+        "required": true,
+        "description": "Specifies target player(s) receiving the item. Can be player name or target selector (@p, @a, @s, @r)."
+      },
+      {
+        "name": "item",
+        "type": "Item ID / Component",
+        "required": true,
+        "description": "Specifies the item ID (e.g., minecraft:diamond_sword). In 1.20.5+ supports item components '[...]', in 1.13-1.20.4 supports NBT tags '{...}'."
+      },
+      {
+        "name": "count",
+        "type": "Integer (1-99)",
+        "required": false,
+        "description": "The number of items to give. Default is 1. Maximum stack size limit depends on the item."
+      }
+    ],
+    "subcommands": [],
+    "examples": [
+      {
+        "command": "/give @p minecraft:diamond 64",
+        "description": "Gives 64 diamonds to the nearest player."
+      },
+      {
+        "command": "/give @a minecraft:netherite_sword[custom_name='\"Excalibur\"',enchantments={levels:{\"minecraft:sharpness\":5}}] 1",
+        "description": "Gives a custom named Netherite Sword with Sharpness V (1.20.5+ syntax)."
+      },
+      {
+        "command": "/give @s minecraft:elytra[unbreakable={}] 1",
+        "description": "Gives an unbreakable Elytra to the command executor."
+      }
+    ],
+    "notes": [
+      "Items that do not fit into the player inventory are dropped on the ground at their feet.",
+      "Since 1.20.5, item NBT tags `{...}` were replaced with Structured Item Components `[...]`."
+    ],
+    "commonMistakes": [
+      "Using NBT curly braces `{}` in 1.20.5+ instead of square bracket components `[]`.",
+      "Specifying a count greater than 64 or 99 without stacking support.",
+      "Targeting non-player entities with `/give` (use `/item replace` for non-players)."
+    ],
+    "related": ["clear", "item", "loot", "summon"]
+  },
+  {
+    "name": "clear",
+    "aliases": [],
+    "category": "player",
+    "edition": "java",
+    "minVersion": "1.13",
+    "maxVersion": "latest",
+    "permissionLevel": 2,
+    "description": "Clears items from player inventory, or checks for specific items.",
+    "syntax": [
+      "/clear [<targets>] [<item>] [<maxCount>]"
+    ],
+    "arguments": [
+      {
+        "name": "targets",
+        "type": "Entity (Player)",
+        "required": false,
+        "description": "Specifies player(s) to clear items from. Defaults to @s if omitted."
+      },
+      {
+        "name": "item",
+        "type": "Item Predicate",
+        "required": false,
+        "description": "Specifies item ID or tag to clear. If omitted, clears entire inventory."
+      },
+      {
+        "name": "maxCount",
+        "type": "Integer",
+        "required": false,
+        "description": "Max items to remove. If set to 0, tests for item presence without removing."
+      }
+    ],
+    "subcommands": [],
+    "examples": [
+      {
+        "command": "/clear @a",
+        "description": "Clears everything from every player's inventory."
+      },
+      {
+        "command": "/clear @p minecraft:tnt 10",
+        "description": "Removes up to 10 TNT from nearest player."
+      },
+      {
+        "command": "/execute if entity @p[nbt={Inventory:[{id:\"minecraft:diamond\"}]}] run say Player has diamond",
+        "description": "Testing item presence (or `/clear @p minecraft:diamond 0`)."
+      }
+    ],
+    "notes": [
+      "Running `/clear <target> <item> 0` tests how many matching items exist and sets the command result."
+    ],
+    "commonMistakes": [
+      "Clearing items thinking armor or offhand are excluded (clear affects ALL inventory slots including armor)."
+    ],
+    "related": ["give", "item"]
+  },
+  {
+    "name": "effect",
+    "aliases": [],
+    "category": "player",
+    "edition": "java",
+    "minVersion": "1.13",
+    "maxVersion": "latest",
+    "permissionLevel": 2,
+    "description": "Applies or removes status effects from living entities.",
+    "syntax": [
+      "/effect give <targets> <effect> [<seconds>] [<amplifier>] [<hideParticles>]",
+      "/effect clear [<targets>] [<effect>]"
+    ],
+    "arguments": [
+      {
+        "name": "targets",
+        "type": "Entity",
+        "required": true,
+        "description": "Specifies the target entity or entities."
+      },
+      {
+        "name": "effect",
+        "type": "Effect ID",
+        "required": true,
+        "description": "Namespaced ID of the effect (e.g. minecraft:speed, minecraft:glowing)."
+      },
+      {
+        "name": "seconds",
+        "type": "Integer (1-1000000) or 'infinite'",
+        "required": false,
+        "description": "Duration of the effect in seconds. In 1.19.4+ 'infinite' can be used. Default is 30."
+      },
+      {
+        "name": "amplifier",
+        "type": "Integer (0-255)",
+        "required": false,
+        "description": "Level of the effect minus 1. (0 = Level 1, 1 = Level 2). Default is 0."
+      },
+      {
+        "name": "hideParticles",
+        "type": "Boolean (true/false)",
+        "required": false,
+        "description": "Whether to hide potion swirl particles. Default is false."
+      }
+    ],
+    "subcommands": [
+      {"name": "give", "description": "Gives a status effect to targets."},
+      {"name": "clear", "description": "Clears one or all status effects from targets."}
+    ],
+    "examples": [
+      {
+        "command": "/effect give @a minecraft:night_vision infinite 0 true",
+        "description": "Gives permanent night vision without particle bubbles to all players."
+      },
+      {
+        "command": "/effect give @s minecraft:strength 60 2",
+        "description": "Gives Strength III to the command user for 60 seconds."
+      },
+      {
+        "command": "/effect clear @e[type=zombie]",
+        "description": "Clears all status effects from all zombies."
+      }
+    ],
+    "notes": [
+      "Amplifiers start at 0 for Level 1, 1 for Level 2, etc.",
+      "Durations over 1,000,000 or using `infinite` (1.19.4+) will display as `**:**` in HUD."
+    ],
+    "commonMistakes": [
+      "Setting amplifier to 1 expecting Level 1 (0 is Level 1, 1 is Level 2).",
+      "Using effect names without the `minecraft:` namespace in strict JSON configs."
+    ],
+    "related": ["attribute", "damage", "kill"]
+  },
+  {
+    "name": "enchant",
+    "aliases": [],
+    "category": "player",
+    "edition": "java",
+    "minVersion": "1.13",
+    "maxVersion": "latest",
+    "permissionLevel": 2,
+    "description": "Adds an enchantment to a player's or entity's currently held item.",
+    "syntax": [
+      "/enchant <targets> <enchantment> [<level>]"
+    ],
+    "arguments": [
+      {
+        "name": "targets",
+        "type": "Entity",
+        "required": true,
+        "description": "Target holding the item."
+      },
+      {
+        "name": "enchantment",
+        "type": "Enchantment ID",
+        "required": true,
+        "description": "Namespaced enchantment ID (e.g., minecraft:sharpness)."
+      },
+      {
+        "name": "level",
+        "type": "Integer",
+        "required": false,
+        "description": "Enchantment level. Cannot exceed standard maximum in survival with /enchant (use /give or /item for higher levels)."
+      }
+    ],
+    "subcommands": [],
+    "examples": [
+      {
+        "command": "/enchant @p minecraft:sharpness 5",
+        "description": "Enchants held sword of nearest player with Sharpness V."
+      },
+      {
+        "command": "/enchant @s minecraft:unbreaking 3",
+        "description": "Enchants currently held item with Unbreaking III."
+      }
+    ],
+    "notes": [
+      "Unlike `/give` or `/item`, `/enchant` strictly enforces vanilla enchantment limits and item compatibility."
+    ],
+    "commonMistakes": [
+      "Attempting to give Sharpness 1000 with /enchant (use `/give @p diamond_sword[enchantments={levels:{\"minecraft:sharpness\":1000}}]` instead)."
+    ],
+    "related": ["give", "item"]
+  },
+  {
+    "name": "experience",
+    "aliases": ["xp"],
+    "category": "player",
+    "edition": "java",
+    "minVersion": "1.13",
+    "maxVersion": "latest",
+    "permissionLevel": 2,
+    "description": "Adds, sets, or queries player experience points and levels.",
+    "syntax": [
+      "/experience add <targets> <amount> [points|levels]",
+      "/experience set <targets> <amount> [points|levels]",
+      "/experience query <targets> (points|levels)"
+    ],
+    "arguments": [
+      {
+        "name": "targets",
+        "type": "Entity (Player)",
+        "required": true,
+        "description": "Specifies target player(s)."
+      },
+      {
+        "name": "amount",
+        "type": "Integer",
+        "required": true,
+        "description": "Experience points or levels. Can be negative with 'add' to deduct."
+      }
+    ],
+    "subcommands": [
+      {"name": "add", "description": "Adds experience points or levels."},
+      {"name": "set", "description": "Sets exact experience points or levels."},
+      {"name": "query", "description": "Queries current experience points or level."}
+    ],
+    "examples": [
+      {
+        "command": "/experience add @p 30 levels",
+        "description": "Gives 30 levels of experience to nearest player."
+      },
+      {
+        "command": "/experience set @a 0 levels",
+        "description": "Resets level of all players to 0."
+      }
+    ],
+    "notes": ["Aliased to `/xp`."],
+    "commonMistakes": ["Specifying 'level' instead of 'levels'."],
+    "related": ["scoreboard"]
+  },
+  {
+    "name": "gamemode",
+    "aliases": [],
+    "category": "player",
+    "edition": "java",
+    "minVersion": "1.13",
+    "maxVersion": "latest",
+    "permissionLevel": 2,
+    "description": "Sets the game mode of player(s).",
+    "syntax": [
+      "/gamemode (survival|creative|adventure|spectator) [<target>]"
+    ],
+    "arguments": [
+      {
+        "name": "gamemode",
+        "type": "Enum",
+        "required": true,
+        "description": "survival, creative, adventure, or spectator."
+      },
+      {
+        "name": "target",
+        "type": "Entity (Player)",
+        "required": false,
+        "description": "Player(s) whose gamemode to change. Defaults to @s."
+      }
+    ],
+    "subcommands": [],
+    "examples": [
+      {
+        "command": "/gamemode creative",
+        "description": "Sets self to creative mode."
+      },
+      {
+        "command": "/gamemode spectator @a",
+        "description": "Puts all players into spectator mode."
+      },
+      {
+        "command": "/gamemode adventure @a[gamemode=survival]",
+        "description": "Switches players currently in survival to adventure mode."
+      }
+    ],
+    "notes": [
+      "Numeric gamemodes (0, 1, 2, 3) and abbreviations (c, s, a, sp) are obsolete in modern Java Edition."
+    ],
+    "commonMistakes": [
+      "Using old numeric aliases like `/gamemode 1`."
+    ],
+    "related": ["difficulty", "defaultgamemode"]
+  },
+  {
+    "name": "kill",
+    "aliases": [],
+    "category": "player",
+    "edition": "java",
+    "minVersion": "1.13",
+    "maxVersion": "latest",
+    "permissionLevel": 2,
+    "description": "Instantly kills target entities or player(s).",
+    "syntax": [
+      "/kill [<targets>]"
+    ],
+    "arguments": [
+      {
+        "name": "targets",
+        "type": "Entity",
+        "required": false,
+        "description": "Specifies target entities or players. If omitted, kills executor."
+      }
+    ],
+    "subcommands": [],
+    "examples": [
+      {
+        "command": "/kill @e[type=item]",
+        "description": "Kills (deletes) all dropped item entities."
+      },
+      {
+        "command": "/kill @e[type=minecraft:creeper,distance=..15]",
+        "description": "Kills all creepers within 15 blocks."
+      }
+    ],
+    "notes": [
+      "Deals 3.4028235E+38 void damage, bypassing all armor and creative invulnerability (except server ops in Java)."
+    ],
+    "commonMistakes": [
+      "Running `/kill @e` without filter by accident, which deletes armor stands, item frames, and pets."
+    ],
+    "related": ["damage", "teleport"]
+  },
+  {
+    "name": "teleport",
+    "aliases": ["tp"],
+    "category": "player",
+    "edition": "java",
+    "minVersion": "1.13",
+    "maxVersion": "latest",
+    "permissionLevel": 2,
+    "description": "Teleports entities (players, mobs, markers) to coordinates, destinations, or facing angles.",
+    "syntax": [
+      "/teleport <destination>",
+      "/teleport <targets> <destination>",
+      "/teleport <targets> <location> [<rotation>]",
+      "/teleport <targets> <location> facing <facingLocation>",
+      "/teleport <targets> <location> facing entity <facingEntity> [eyes|feet]"
+    ],
+    "arguments": [
+      {
+        "name": "targets",
+        "type": "Entity",
+        "required": true,
+        "description": "Entity or entities to teleport."
+      },
+      {
+        "name": "location",
+        "type": "Coordinates (x y z)",
+        "required": true,
+        "description": "Target coordinates. Supports absolute (100 64 200), relative (~ ~2 ~), or local (^ ^ ^5)."
+      },
+      {
+        "name": "rotation",
+        "type": "Rotation (y-rot x-rot)",
+        "required": false,
+        "description": "Yaw and pitch angles in degrees."
+      }
+    ],
+    "subcommands": [],
+    "examples": [
+      {
+        "command": "/tp @s ~ ~10 ~",
+        "description": "Teleports yourself 10 blocks straight up."
+      },
+      {
+        "command": "/tp @e[type=zombie] @p",
+        "description": "Teleports all zombies to the nearest player."
+      },
+      {
+        "command": "/tp @p 0 100 0 facing 0 64 0",
+        "description": "Teleports nearest player to 0 100 0 while facing coordinates 0 64 0."
+      }
+    ],
+    "notes": [
+      "Aliased to `/tp`.",
+      "Relative coordinates `~` are relative to target's current position, whereas `^` is relative to local head direction."
+    ],
+    "commonMistakes": [
+      "Mixing `~` and `^` in the same coordinate set (e.g. `~ 10 ^5` is invalid syntax)."
+    ],
+    "related": ["spawnpoint", "spreadplayers"]
+  },
+  {
+    "name": "spawnpoint",
+    "aliases": [],
+    "category": "player",
+    "edition": "java",
+    "minVersion": "1.13",
+    "maxVersion": "latest",
+    "permissionLevel": 2,
+    "description": "Sets the respawn point for specified player(s).",
+    "syntax": [
+      "/spawnpoint [<targets>] [<pos>] [<angle>]"
+    ],
+    "arguments": [
+      {
+        "name": "targets",
+        "type": "Entity (Player)",
+        "required": false,
+        "description": "Player(s) whose spawnpoint to set."
+      },
+      {
+        "name": "pos",
+        "type": "Coordinates (x y z)",
+        "required": false,
+        "description": "Block coordinates of spawn."
+      },
+      {
+        "name": "angle",
+        "type": "Float (degrees)",
+        "required": false,
+        "description": "Yaw orientation when respawning."
+      }
+    ],
+    "subcommands": [],
+    "examples": [
+      {
+        "command": "/spawnpoint @a ~ ~ ~ 0",
+        "description": "Sets spawn point of all players to executor position facing South (0 deg)."
+      }
+    ],
+    "notes": ["Overridden when player sleeps in a bed or sets a respawn anchor."],
+    "commonMistakes": ["Setting spawnpoint in Nether without a respawn anchor expectation."],
+    "related": ["setworldspawn", "teleport"]
+  },
+  {
+    "name": "spectate",
+    "aliases": [],
+    "category": "player",
+    "edition": "java",
+    "minVersion": "1.15",
+    "maxVersion": "latest",
+    "permissionLevel": 2,
+    "description": "Forces a player in Spectator mode to spectate a specific entity.",
+    "syntax": [
+      "/spectate [<target>] [<player>]"
+    ],
+    "arguments": [
+      {
+        "name": "target",
+        "type": "Entity",
+        "required": false,
+        "description": "Entity to spectate. If omitted, stops spectating."
+      },
+      {
+        "name": "player",
+        "type": "Entity (Player)",
+        "required": false,
+        "description": "Spectator player. Defaults to @s."
+      }
+    ],
+    "subcommands": [],
+    "examples": [
+      {
+        "command": "/spectate @e[type=creeper,limit=1] @s",
+        "description": "Forces yourself to view the world from a creeper's POV (in Spectator mode)."
+      },
+      {
+        "command": "/spectate",
+        "description": "Stops spectating current entity."
+      }
+    ],
+    "notes": ["Player must be in Spectator mode (`/gamemode spectator`)."],
+    "commonMistakes": ["Trying to run /spectate on players in Creative or Survival mode."],
+    "related": ["gamemode", "teleport"]
+  }
+]

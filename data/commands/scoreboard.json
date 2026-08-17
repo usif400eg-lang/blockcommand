@@ -1,0 +1,110 @@
+[
+  {
+    "name": "scoreboard",
+    "aliases": [],
+    "category": "scoreboard",
+    "edition": "java",
+    "minVersion": "1.13",
+    "maxVersion": "latest",
+    "permissionLevel": 2,
+    "description": "Manages objectives, player scores, displays, and mathematical operations.",
+    "syntax": [
+      "/scoreboard objectives (add|remove|list|modify|setdisplay) ...",
+      "/scoreboard players (add|remove|set|reset|get|list|operation|enable) ..."
+    ],
+    "arguments": [
+      {
+        "name": "subcommand",
+        "type": "Enum",
+        "required": true,
+        "description": "objectives or players."
+      }
+    ],
+    "subcommands": [
+      {"name": "objectives add <objective> <criteria> [<displayName>]", "description": "Creates a new objective (e.g. dummy, deathCount, playerKillCount)."},
+      {"name": "objectives setdisplay <slot> [<objective>]", "description": "Displays an objective in list, sidebar, belowName, or team-specific sidebars."},
+      {"name": "objectives remove <objective>", "description": "Deletes an objective and all scores stored within it."},
+      {"name": "players set <targets> <objective> <score>", "description": "Sets exact numeric score."},
+      {"name": "players add <targets> <objective> <score>", "description": "Increments player score."},
+      {"name": "players remove <targets> <objective> <score>", "description": "Decrements player score."},
+      {"name": "players reset <targets> [<objective>]", "description": "Clears a score entirely (or all scores for target)."},
+      {"name": "players operation <targets> <targetObjective> <operation> <source> <sourceObjective>", "description": "Performs math (+, -, *, /, %, <, >, ><, =) between two scores."}
+    ],
+    "examples": [
+      {
+        "command": "/scoreboard objectives add Kills playerKillCount \"Player Kills\"",
+        "description": "Tracks PVP player kills with custom display name."
+      },
+      {
+        "command": "/scoreboard objectives setdisplay sidebar Kills",
+        "description": "Shows the Kills objective on the HUD sidebar."
+      },
+      {
+        "command": "/scoreboard players add @a Coins 10",
+        "description": "Awards 10 Coins to all players."
+      },
+      {
+        "command": "/scoreboard players operation @p TempScore = #GLOBAL Constant",
+        "description": "Copies score from fake player `#GLOBAL` to nearest player."
+      }
+    ],
+    "notes": [
+      "Fake players prefixed with `#` (e.g. `#timer`, `#math`) do not appear on sidebar boards, making them ideal for internal calculations."
+    ],
+    "commonMistakes": [
+      "Forgetting to run `setdisplay sidebar <objective>` after creating it.",
+      "Using `players set` to clear a score instead of `players reset` (score 0 is still displayed, reset removes it from display)."
+    ],
+    "related": ["team", "execute"]
+  },
+  {
+    "name": "team",
+    "aliases": [],
+    "category": "teams",
+    "edition": "java",
+    "minVersion": "1.13",
+    "maxVersion": "latest",
+    "permissionLevel": 2,
+    "description": "Manages scoreboard teams for nametag colors, collision, friendly fire, and prefixes.",
+    "syntax": [
+      "/team (add|remove|empty|join|leave|list|modify) ..."
+    ],
+    "arguments": [
+      {
+        "name": "subcommand",
+        "type": "Enum",
+        "required": true,
+        "description": "add, remove, join, leave, empty, modify, or list."
+      }
+    ],
+    "subcommands": [
+      {"name": "add <team> [<displayName>]", "description": "Creates a new team."},
+      {"name": "join <team> [<members>]", "description": "Adds players or entity UUIDs to the team."},
+      {"name": "leave <members>", "description": "Removes members from their current team."},
+      {"name": "modify <team> color <color>", "description": "Sets team nametag & glowing outline color."},
+      {"name": "modify <team> friendlyFire <true|false>", "description": "Enables/disables PVP between team members."},
+      {"name": "modify <team> collisionRule <always|never|pushOtherTeams|pushOwnTeam>", "description": "Configures entity pushing."}
+    ],
+    "examples": [
+      {
+        "command": "/team add Red \"Red Team\"",
+        "description": "Creates team 'Red'."
+      },
+      {
+        "command": "/team modify Red color red",
+        "description": "Sets red nametags and red glowing outlines for Red Team."
+      },
+      {
+        "command": "/team join Red @p",
+        "description": "Assigns nearest player to Red Team."
+      }
+    ],
+    "notes": [
+      "Entities on the same team inherit the team color when affected by the `glowing` status effect."
+    ],
+    "commonMistakes": [
+      "Expecting team color to automatically dye leather armor (use give with item components for armor color)."
+    ],
+    "related": ["scoreboard", "effect"]
+  }
+]

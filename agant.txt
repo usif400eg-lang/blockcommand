@@ -1,0 +1,1282 @@
+Create a complete, production-quality web application called:
+
+BLOCKCOMMAND
+Minecraft Command Encyclopedia & Generator
+
+TAGLINE:
+"Explore. Build. Understand. Master Minecraft Commands."
+
+==================================================
+1. PROJECT CONCEPT
+==================================================
+
+Build a professional Minecraft command encyclopedia, documentation platform, command generator, command builder, validator, and command library.
+
+The website must be designed primarily for Minecraft Java Edition and must be structured so Bedrock Edition can be added later.
+
+This is NOT just a command generator.
+
+It must function as a complete educational and developer-style command platform where users can:
+
+- Browse Minecraft commands
+- Search commands
+- Read command documentation
+- Learn syntax
+- View arguments
+- View examples
+- See version compatibility
+- Generate commands visually
+- Build selectors
+- Build components
+- Build scoreboard systems
+- Build tellraw messages
+- Build summon commands
+- Save favorite commands
+- View command history
+- Copy commands
+- Validate command syntax
+- Compare command versions
+
+The project should feel like a serious Minecraft developer tool.
+
+==================================================
+2. IMPORTANT ACCURACY RULE
+==================================================
+
+Do NOT invent Minecraft command syntax.
+
+Command information must be stored in structured data files so it can be updated easily.
+
+Create a command database/data layer containing:
+
+- command name
+- aliases
+- description
+- syntax
+- arguments
+- subcommands
+- examples
+- permissions
+- category
+- edition
+- minimum version
+- maximum version
+- notes
+- related commands
+
+Structure the application so future Minecraft versions can be added without rewriting the UI.
+
+If a command syntax is uncertain, mark it as requiring verification instead of inventing syntax.
+
+Focus on Minecraft Java Edition 1.21.x initially.
+
+Do NOT claim support for a version unless the syntax data actually exists for that version.
+
+==================================================
+3. TECHNOLOGY
+==================================================
+
+Use:
+
+- HTML5
+- CSS3
+- Vanilla JavaScript
+- JSON data files
+- No backend
+- No database
+- No authentication
+- No server required
+- No unnecessary frameworks
+
+The application must work as a static website.
+
+It must be deployable directly through GitHub Pages.
+
+Keep the architecture modular and easy to maintain.
+
+==================================================
+4. PROJECT STRUCTURE
+==================================================
+
+Use a professional structure:
+
+blockcommand/
+│
+├── index.html
+├── README.md
+├── LICENSE
+├── .gitignore
+│
+├── assets/
+│   ├── favicon.svg
+│   ├── logo.svg
+│   └── icons/
+│
+├── css/
+│   ├── main.css
+│   ├── responsive.css
+│   ├── animations.css
+│   └── components.css
+│
+├── data/
+│   ├── commands/
+│   │   ├── player.json
+│   │   ├── world.json
+│   │   ├── entity.json
+│   │   ├── blocks.json
+│   │   ├── scoreboard.json
+│   │   ├── data.json
+│   │   ├── server.json
+│   │   └── communication.json
+│   │
+│   ├── selectors.json
+│   ├── gamerules.json
+│   ├── effects.json
+│   ├── enchantments.json
+│   ├── items.json
+│   ├── entities.json
+│   └── versions.json
+│
+└── js/
+    ├── app.js
+    ├── router.js
+    ├── search.js
+    ├── storage.js
+    ├── modal.js
+    ├── toast.js
+    ├── clipboard.js
+    ├── version.js
+    ├── validator.js
+    │
+    ├── encyclopedia.js
+    ├── generator.js
+    ├── selectors.js
+    ├── components.js
+    ├── scoreboard.js
+    ├── tellraw.js
+    ├── summon.js
+    │
+    └── tools/
+        ├── give.js
+        ├── effect.js
+        ├── teleport.js
+        ├── fill.js
+        ├── setblock.js
+        └── execute.js
+
+==================================================
+5. BRANDING
+==================================================
+
+Brand:
+
+BLOCKCOMMAND
+
+Tagline:
+
+"Explore. Build. Understand. Master Minecraft Commands."
+
+Short description:
+
+"A powerful Minecraft command encyclopedia, generator and builder."
+
+Create a professional logo based on:
+
+- Minecraft-inspired block
+- Command symbol
+- Terminal prompt
+- Minimal geometric design
+
+Do NOT copy Minecraft's official logo or Mojang branding.
+
+Create an original visual identity.
+
+==================================================
+6. VISUAL DESIGN
+==================================================
+
+Create a premium dark Minecraft developer aesthetic.
+
+The website should combine:
+
+- Minecraft-inspired visual language
+- Developer terminal aesthetics
+- Modern SaaS dashboard design
+- Glassmorphism
+- Dark panels
+- Subtle pixel/grid textures
+- Neon green/cyan accents
+- Soft glow
+- Code editor styling
+- Smooth animations
+
+Do NOT make it childish.
+
+Do NOT overuse Minecraft textures.
+
+The final design should look like:
+
+"Professional developer documentation platform for Minecraft."
+
+Use:
+
+- smooth transitions
+- hover effects
+- subtle particle/grid background
+- glowing command previews
+- animated cards
+- modern typography
+- syntax highlighting
+- responsive layout
+
+==================================================
+7. HEADER
+==================================================
+
+Create a professional header.
+
+Include:
+
+BLOCKCOMMAND logo
+
+Navigation:
+
+- Commands
+- Generator
+- Builders
+- Examples
+- Tools
+- About
+
+Right side:
+
+- Search
+- Version selector
+- Theme toggle
+- GitHub button
+
+On mobile convert navigation into a menu drawer.
+
+==================================================
+8. HERO SECTION
+==================================================
+
+Create a strong homepage hero.
+
+Title:
+
+"Master Minecraft Commands."
+
+Subtitle:
+
+"Explore commands, understand syntax, build powerful command systems, and generate commands visually."
+
+Buttons:
+
+[Explore Commands]
+
+[Open Command Generator]
+
+[Browse Examples]
+
+Include an animated command terminal.
+
+Example:
+
+> /execute as @a at @s run particle minecraft:flame ~ ~1 ~ 0.2 0.5 0.2 0.01 20
+
+Animate the terminal output subtly.
+
+==================================================
+9. COMMAND ENCYCLOPEDIA
+==================================================
+
+Create a complete command browser.
+
+Categories:
+
+PLAYER
+
+- /give
+- /clear
+- /effect
+- /enchant
+- /experience
+- /gamemode
+- /kill
+- /teleport
+- /spawnpoint
+- /spectate
+
+WORLD
+
+- /time
+- /weather
+- /difficulty
+- /gamerule
+- /setworldspawn
+- /worldborder
+- /seed
+
+ENTITY
+
+- /summon
+- /damage
+- /kill
+- /ride
+- /attribute
+- /data
+
+BLOCKS
+
+- /setblock
+- /fill
+- /clone
+- /place
+- /fillbiome
+
+SCOREBOARD
+
+- /scoreboard
+
+TEAMS
+
+- /team
+
+DATA
+
+- /data
+- /datapack
+- /function
+- /loot
+- /recipe
+- /advancement
+- /tag
+
+EXECUTION
+
+- /execute
+
+COMMUNICATION
+
+- /say
+- /msg
+- /tell
+- /tellraw
+- /title
+- /bossbar
+
+SERVER / ADMIN
+
+- /ban
+- /ban-ip
+- /kick
+- /op
+- /deop
+- /whitelist
+- /save-all
+- /stop
+
+TECHNICAL
+
+- /schedule
+- /function
+- /return
+- /random
+
+Only display commands that exist in the selected version dataset.
+
+==================================================
+10. COMMAND DETAILS PAGE
+==================================================
+
+When the user opens a command, show:
+
+Command name
+
+Description
+
+Category
+
+Edition
+
+Version compatibility
+
+Permission level
+
+Syntax
+
+Arguments
+
+Subcommands
+
+Examples
+
+Notes
+
+Related commands
+
+Common mistakes
+
+Copy button
+
+Favorite button
+
+Open in Generator button
+
+Example:
+
+/execute
+
+Description:
+Execute another command using a modified execution context.
+
+Show a structured syntax tree.
+
+Example:
+
+/execute as @a run say Hello
+
+Add syntax highlighting.
+
+==================================================
+11. VERSION SYSTEM
+==================================================
+
+Create a global Minecraft version selector.
+
+Example:
+
+Java Edition
+[ 1.21.x ]
+
+Structure the data system so versions can be added later.
+
+Version selection must affect:
+
+- command visibility
+- syntax
+- examples
+- compatibility warnings
+- generators
+
+If an item or command is unavailable:
+
+Show:
+
+"Not available in selected version."
+
+Never silently show incompatible syntax.
+
+==================================================
+12. GLOBAL SEARCH
+==================================================
+
+Create an instant global search.
+
+Search through:
+
+- commands
+- subcommands
+- selectors
+- gamerules
+- examples
+- generators
+- categories
+
+Support:
+
+Ctrl + K
+
+Search result example:
+
+SEARCH: execute
+
+Results:
+
+/execute
+Execution Context
+Execute as
+Execute at
+Execute if
+Execute unless
+Execute store
+
+Show keyboard navigation.
+
+==================================================
+13. COMMAND GENERATOR
+==================================================
+
+Create a visual command generator.
+
+Categories:
+
+- Give
+- Effect
+- Enchant
+- Teleport
+- Summon
+- Execute
+- Setblock
+- Fill
+- Clone
+- Particle
+- Title
+- Tellraw
+- Scoreboard
+- Gamerule
+
+Every generator must dynamically create a command.
+
+Include:
+
+- Form validation
+- Live preview
+- Syntax highlighting
+- Copy button
+- Reset button
+
+Never generate fake syntax.
+
+==================================================
+14. GIVE GENERATOR
+==================================================
+
+Build:
+
+Target
+
+Item
+
+Amount
+
+Components
+
+Enchantments
+
+Custom name
+
+Lore
+
+Unbreakable
+
+Attributes
+
+Other supported item components from the selected version.
+
+Generate the correct syntax for the selected version.
+
+==================================================
+15. SELECTOR BUILDER
+==================================================
+
+Create a visual selector builder.
+
+Support:
+
+@s
+@p
+@a
+@e
+@r
+@n
+
+Arguments should be data-driven.
+
+Possible filters include where supported:
+
+- type
+- name
+- distance
+- gamemode
+- level
+- limit
+- sort
+- tag
+- team
+- scores
+- x
+- y
+- z
+- dx
+- dy
+- dz
+
+Generate the selector live.
+
+Example:
+
+@e[type=minecraft:zombie,distance=..20,limit=1,sort=nearest]
+
+==================================================
+16. SUMMON BUILDER
+==================================================
+
+Create a visual summon generator.
+
+Fields:
+
+Entity
+
+Position
+
+Custom Name
+
+Health where supported
+
+Equipment
+
+Effects
+
+Attributes
+
+Tags
+
+Components/data where supported
+
+Show generated:
+
+/summon ...
+
+Include advanced mode for experienced users.
+
+==================================================
+17. SCOREBOARD BUILDER
+==================================================
+
+Create a complete scoreboard builder.
+
+Support:
+
+Objectives
+
+Criteria
+
+Display slots
+
+Players
+
+Scores
+
+Operations
+
+Teams where appropriate
+
+Show generated command sequences.
+
+Allow copying the entire command setup.
+
+==================================================
+18. TELLRAW BUILDER
+==================================================
+
+Create a visual text component builder.
+
+Features:
+
+Text
+
+Color
+
+Bold
+
+Italic
+
+Underlined
+
+Strikethrough
+
+Obfuscated
+
+Click event
+
+Hover event
+
+Insertion
+
+Command action
+
+URL action
+
+Generate valid JSON text components for the selected version.
+
+Provide:
+
+JSON preview
+
+Command preview
+
+Copy JSON
+
+Copy command
+
+==================================================
+19. EXECUTE BUILDER
+==================================================
+
+Create a visual /execute builder.
+
+Build chains such as:
+
+as
+at
+positioned
+rotated
+facing
+if
+unless
+store
+run
+
+Show the command chain visually:
+
+EXECUTE
+ ↓
+AS @a
+ ↓
+AT @s
+ ↓
+IF ...
+ ↓
+RUN ...
+
+Generate the final command.
+
+==================================================
+20. BLOCK COMMAND BUILDERS
+==================================================
+
+Create builders for:
+
+/setblock
+
+/fill
+
+/clone
+
+Allow:
+
+Coordinates
+
+Block
+
+Mode
+
+Replace filters
+
+Destination
+
+Source
+
+Rotation/mirror where supported
+
+Generate the command live.
+
+==================================================
+21. GAMERULE DATABASE
+==================================================
+
+Create a searchable gamerule encyclopedia.
+
+Each gamerule entry:
+
+- name
+- description
+- type
+- default
+- accepted values
+- version
+- example
+
+Include a generator.
+
+==================================================
+22. EFFECT DATABASE
+==================================================
+
+Create an effect browser.
+
+Show:
+
+- effect name
+- ID
+- description
+- duration
+- amplifier
+- particles
+- icon if available
+
+Add:
+
+"Generate /effect command"
+
+==================================================
+23. ENCHANTMENT DATABASE
+==================================================
+
+Create an enchantment browser.
+
+Show:
+
+- enchantment
+- ID
+- max level
+- compatible items
+- description
+- version
+
+Add generator integration.
+
+==================================================
+24. ENTITY DATABASE
+==================================================
+
+Create entity browser.
+
+For each entity show:
+
+- name
+- ID
+- category
+- basic information
+- summon example
+- related commands
+
+Add:
+
+"Generate Summon"
+
+==================================================
+25. EXAMPLES LIBRARY
+==================================================
+
+Create a curated examples section.
+
+Examples:
+
+- PvP Kit
+- Starter Kit
+- Custom Weapon
+- God Armor
+- Teleport System
+- Spawn System
+- Mob Boss
+- Particle Effect
+- Custom Message
+- Scoreboard
+- Team System
+- Arena System
+- Custom Death Message
+- Command Block Systems
+
+Each example must contain:
+
+Description
+
+Commands
+
+Explanation
+
+Difficulty
+
+Version
+
+Copy button
+
+==================================================
+26. COMMAND VALIDATOR
+==================================================
+
+Create a command validator.
+
+User pastes a command.
+
+The system should validate against the local command dataset.
+
+Show:
+
+Valid
+
+Invalid
+
+Unknown command
+
+Invalid argument
+
+Missing argument
+
+Version incompatibility
+
+Do not pretend to be a complete Minecraft parser if the implementation is not complete.
+
+Use wording such as:
+
+"Basic syntax validation"
+
+when appropriate.
+
+==================================================
+27. FAVORITES
+==================================================
+
+Use localStorage.
+
+Allow:
+
+Favorite commands
+
+Favorite examples
+
+Favorite tools
+
+Persist after refresh.
+
+==================================================
+28. HISTORY
+==================================================
+
+Store recently generated commands locally.
+
+Show:
+
+Recent commands
+
+Timestamp
+
+Copy
+
+Delete
+
+Clear history
+
+Never send command data to a server.
+
+==================================================
+29. COMMAND COLLECTIONS
+==================================================
+
+Allow users to create collections.
+
+Example:
+
+"My PvP Commands"
+
+Inside:
+
+OP Sword
+
+OP Bow
+
+God Armor
+
+Potion Effects
+
+Arena Commands
+
+Use localStorage.
+
+==================================================
+30. COPY SYSTEM
+==================================================
+
+Every command/code block must have a Copy button.
+
+Show toast:
+
+"Command copied to clipboard."
+
+Add small animation.
+
+==================================================
+31. RESPONSIVE DESIGN
+==================================================
+
+Desktop:
+
+Sidebar + main content.
+
+Tablet:
+
+Collapsible sidebar.
+
+Mobile:
+
+Bottom navigation or drawer.
+
+Everything must work correctly on:
+
+- Desktop
+- Laptop
+- Tablet
+- Phone
+
+==================================================
+32. ACCESSIBILITY
+==================================================
+
+Include:
+
+- semantic HTML
+- keyboard navigation
+- accessible labels
+- focus states
+- ARIA where appropriate
+- good contrast
+
+==================================================
+33. PERFORMANCE
+==================================================
+
+The website must be fast.
+
+Avoid:
+
+- unnecessary libraries
+- huge dependencies
+- unnecessary network requests
+- heavy animations
+
+All command data should be local.
+
+==================================================
+34. PRIVACY
+==================================================
+
+Do not send user commands to external servers.
+
+User-generated commands, favorites and history should stay local.
+
+==================================================
+35. README
+==================================================
+
+Create a professional GitHub README.
+
+Include:
+
+BLOCKCOMMAND
+
+Minecraft Command Encyclopedia & Generator
+
+Features
+
+Command Encyclopedia
+
+Command Generator
+
+Selector Builder
+
+Execute Builder
+
+Summon Builder
+
+Scoreboard Builder
+
+Tellraw Builder
+
+Gamerule Database
+
+Effect Database
+
+Enchantment Database
+
+Entity Database
+
+Command Validator
+
+Favorites
+
+Command History
+
+Collections
+
+Screenshots
+
+Live Demo
+
+Tech Stack
+
+Project Structure
+
+Installation
+
+GitHub Pages Deployment
+
+Contributing
+
+License
+
+Roadmap
+
+==================================================
+36. ROADMAP
+==================================================
+
+Create:
+
+V1.0
+
+Java Edition command encyclopedia
+
+Command search
+
+Command generator
+
+Selectors
+
+Gamerules
+
+Generators
+
+Favorites
+
+History
+
+V1.1
+
+Advanced execute builder
+
+Advanced item components
+
+More version datasets
+
+Better validator
+
+V1.2
+
+Bedrock Edition support
+
+V2.0
+
+Advanced command editor
+
+Community command library
+
+Import/export collections
+
+==================================================
+37. GITHUB QUALITY
+==================================================
+
+Make the repository look like a serious open-source project.
+
+Include:
+
+- README
+- LICENSE
+- .gitignore
+- professional description
+- topics
+- clean commits
+- documentation
+- screenshots
+- releases
+
+Create a professional GitHub repository description:
+
+"Professional Minecraft command encyclopedia, generator and visual command builder."
+
+Suggested topics:
+
+minecraft
+minecraft-commands
+minecraft-java
+command-generator
+minecraft-tools
+developer-tools
+javascript
+web-app
+minecraft-development
+command-block
+datapack
+
+==================================================
+38. SEO
+==================================================
+
+Add:
+
+Title:
+
+"BlockCommand — Minecraft Command Encyclopedia & Generator"
+
+Meta description:
+
+"Explore Minecraft commands, learn syntax, generate commands, build selectors, create command systems and more."
+
+Open Graph metadata.
+
+Favicon.
+
+Theme color.
+
+==================================================
+39. FINAL REQUIREMENTS
+==================================================
+
+Do NOT create a fake demo.
+
+Do NOT create placeholder buttons.
+
+Do NOT create non-functional tools.
+
+Every visible button must work.
+
+Every search result must work.
+
+Every generator must generate actual output.
+
+Every copy button must work.
+
+Every favorite system must work.
+
+Every modal must work.
+
+Every mobile menu must work.
+
+No console errors.
+
+No broken links.
+
+No missing files.
+
+No invented Minecraft syntax.
+
+Keep Minecraft command information inside structured JSON data.
+
+Make the architecture easy to update when new Minecraft versions are released.
+
+The final result must feel like a real professional developer product.
+
+==================================================
+40. FINAL OUTPUT
+==================================================
+
+Generate the complete project.
+
+Provide all files.
+
+Ensure the project can be opened directly with:
+
+index.html
+
+and deployed directly to GitHub Pages.
+
+After generating the project, provide:
+
+1. Complete file structure
+2. How to run locally
+3. How to test
+4. How to deploy to GitHub Pages
+5. GitHub repository description
+6. Suggested topics
+7. README
+8. Roadmap
+9. Versioning strategy
+
+IMPORTANT:
+
+Prioritize correctness, maintainability, professional UI/UX, and real functionality over unnecessary visual effects.
+
+The final project should be portfolio-quality and suitable for a professional developer GitHub profile.

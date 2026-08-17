@@ -1,0 +1,100 @@
+[
+  {
+    "id": "pvp-kit-121",
+    "title": "Complete 1.21 PvP Kit",
+    "category": "kits",
+    "difficulty": "Intermediate",
+    "version": "1.21.x",
+    "description": "Gives a full set of enchanted netherite gear, a 1.21 Mace with Wind Burst, wind charges, food, and combat utilities using modern 1.20.5+ item components.",
+    "commands": [
+      "/give @p minecraft:netherite_sword[custom_name='\"Soulrender\"',enchantments={levels:{\"minecraft:sharpness\":5,\"minecraft:unbreaking\":3,\"minecraft:looting\":3}},unbreakable={}] 1",
+      "/give @p minecraft:mace[custom_name='\"Breeze Smasher\"',enchantments={levels:{\"minecraft:wind_burst\":3,\"minecraft:density\":5,\"minecraft:unbreaking\":3}}] 1",
+      "/give @p minecraft:wind_charge 64",
+      "/give @p minecraft:netherite_helmet[enchantments={levels:{\"minecraft:protection\":4,\"minecraft:respiration\":3}},unbreakable={}] 1",
+      "/give @p minecraft:netherite_chestplate[enchantments={levels:{\"minecraft:protection\":4,\"minecraft:unbreaking\":3}},unbreakable={}] 1",
+      "/give @p minecraft:netherite_leggings[enchantments={levels:{\"minecraft:protection\":4,\"minecraft:unbreaking\":3}},unbreakable={}] 1",
+      "/give @p minecraft:netherite_boots[enchantments={levels:{\"minecraft:protection\":4,\"minecraft:feather_falling\":4}},unbreakable={}] 1",
+      "/give @p minecraft:totem_of_undying 2",
+      "/give @p minecraft:golden_carrot 64"
+    ],
+    "explanation": "Uses the 1.20.5+ square-bracket item components syntax `[custom_name=...,enchantments={levels:{...}}]` which is the official standard in Java 1.21."
+  },
+  {
+    "id": "boss-mob-undead-king",
+    "title": "Custom Boss: The Undead King",
+    "category": "entities",
+    "difficulty": "Advanced",
+    "version": "1.21.x",
+    "description": "Summons a glowing boss zombie with 150 Max Health, full diamond armor, speed buffs, custom bossbar notification, and weapon.",
+    "commands": [
+      "/summon minecraft:zombie ~ ~1 ~ {CustomName:'{\"text\":\"The Undead King\",\"color\":\"dark_red\",\"bold\":true}',CustomNameVisible:1b,Health:150f,Attributes:[{Name:\"generic.max_health\",Base:150f},{Name:\"generic.movement_speed\",Base:0.35f},{Name:\"generic.attack_damage\",Base:12f}],Glowing:1b,HandItems:[{id:\"minecraft:netherite_sword\",count:1},{}],ArmorItems:[{id:\"minecraft:diamond_boots\",count:1},{id:\"minecraft:diamond_leggings\",count:1},{id:\"minecraft:diamond_chestplate\",count:1},{id:\"minecraft:diamond_helmet\",count:1}],Tags:[\"boss_mob\"]}",
+      "/bossbar add undead_king {\"text\":\"The Undead King\",\"color\":\"red\"}",
+      "/bossbar set undead_king players @a",
+      "/bossbar set undead_king max 150",
+      "/execute store result bossbar undead_king value run data get entity @e[tag=boss_mob,limit=1] Health"
+    ],
+    "explanation": "Combines `/summon` with custom attributes and links entity health dynamically to a HUD `/bossbar` using `/execute store`."
+  },
+  {
+    "id": "clickable-teleport-hub",
+    "title": "Interactive Tellraw Teleport Hub",
+    "category": "communication",
+    "difficulty": "Beginner",
+    "version": "1.21.x",
+    "description": "Sends an interactive clickable chat menu allowing players to teleport to Spawn, Shop, or Arena.",
+    "commands": [
+      "/tellraw @p [{\"text\":\"=== TELEPORT MENU ===\\n\",\"color\":\"gold\",\"bold\":true},{\"text\":\"[SPAWN] \",\"color\":\"green\",\"bold\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/tp @s 0 64 0\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":{\"text\":\"Click to teleport to Spawn (0, 64, 0)\",\"color\":\"gray\"}}},{\"text\":\"[SHOP] \",\"color\":\"aqua\",\"bold\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/tp @s 100 64 100\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":{\"text\":\"Click to visit the Market\",\"color\":\"gray\"}}},{\"text\":\"[ARENA]\\n\",\"color\":\"red\",\"bold\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/tp @s -200 64 -200\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":{\"text\":\"Click to enter PVP Arena\",\"color\":\"gray\"}}}]"
+    ],
+    "explanation": "Leverages `/tellraw` JSON array with `clickEvent` set to `run_command` and hover tooltip descriptions."
+  },
+  {
+    "id": "particle-ring-aura",
+    "title": "Continuous Player Particle Aura",
+    "category": "execution",
+    "difficulty": "Intermediate",
+    "version": "1.21.x",
+    "description": "Continuously spawns swirling flame particles around all players holding a Netherite Sword.",
+    "commands": [
+      "/execute as @a[nbt={SelectedItem:{id:\"minecraft:netherite_sword\"}}] at @s run particle minecraft:flame ~ ~1 ~ 0.3 0.5 0.3 0.02 10"
+    ],
+    "explanation": "Executes `as` the player with the item selected and `at` their location to draw smooth particles."
+  },
+  {
+    "id": "kill-counter-scoreboard",
+    "title": "Kill Streak & Death Tracker System",
+    "category": "scoreboard",
+    "difficulty": "Beginner",
+    "version": "1.21.x",
+    "description": "Sets up automatic kill counter and death tracker displayed on the HUD sidebar.",
+    "commands": [
+      "/scoreboard objectives add Kills playerKillCount \"⚔ Kills\"",
+      "/scoreboard objectives add Deaths deathCount \"☠ Deaths\"",
+      "/scoreboard objectives setdisplay sidebar Kills"
+    ],
+    "explanation": "Uses vanilla automatic criteria `playerKillCount` and `deathCount` which increment automatically without extra command blocks."
+  },
+  {
+    "id": "arena-countdown-timer",
+    "title": "Arena Match Countdown Timer",
+    "category": "systems",
+    "difficulty": "Advanced",
+    "version": "1.21.x",
+    "description": "Full multi-step countdown system with titles, sound feedback, and barrier door removal.",
+    "commands": [
+      "/title @a times 5 20 5",
+      "/title @a title {\"text\":\"3\",\"color\":\"red\",\"bold\":true}",
+      "/playsound minecraft:block.note_block.pling master @a ~ ~ ~ 1 1",
+      "/schedule function arena:count_2 1s",
+      "/title @a title {\"text\":\"2\",\"color\":\"gold\",\"bold\":true}",
+      "/playsound minecraft:block.note_block.pling master @a ~ ~ ~ 1 1.2",
+      "/schedule function arena:count_1 1s",
+      "/title @a title {\"text\":\"1\",\"color\":\"yellow\",\"bold\":true}",
+      "/playsound minecraft:block.note_block.pling master @a ~ ~ ~ 1 1.5",
+      "/schedule function arena:fight 1s",
+      "/title @a title {\"text\":\"FIGHT!\",\"color\":\"green\",\"bold\":true}",
+      "/playsound minecraft:entity.ender_dragon.growl master @a ~ ~ ~ 1 1",
+      "/fill 10 64 10 10 68 15 minecraft:air replace minecraft:barrier"
+    ],
+    "explanation": "Demonstrates scheduling function ticks with visual `/title` count down and clearing barrier gate doors."
+  }
+]

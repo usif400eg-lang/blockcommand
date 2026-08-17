@@ -1,0 +1,282 @@
+[
+  {
+    "name": "setblock",
+    "aliases": [],
+    "category": "blocks",
+    "edition": "java",
+    "minVersion": "1.13",
+    "maxVersion": "latest",
+    "permissionLevel": 2,
+    "description": "Changes a single block at given coordinates to a specified block state.",
+    "syntax": [
+      "/setblock <pos> <block> [destroy|keep|replace]"
+    ],
+    "arguments": [
+      {
+        "name": "pos",
+        "type": "Coordinates (x y z)",
+        "required": true,
+        "description": "Position of the block to place. Can use ~, ^ or absolute coords."
+      },
+      {
+        "name": "block",
+        "type": "Block State",
+        "required": true,
+        "description": "Namespaced block ID with optional states and NBT (e.g. minecraft:chest[facing=south]{Items:[...]})."
+      },
+      {
+        "name": "mode",
+        "type": "Enum",
+        "required": false,
+        "description": "destroy (breaks with particles/drops), keep (only places if air), replace (overwrites silently, default)."
+      }
+    ],
+    "subcommands": [],
+    "examples": [
+      {
+        "command": "/setblock ~ ~-1 ~ minecraft:redstone_block",
+        "description": "Places a redstone block directly beneath player feet."
+      },
+      {
+        "command": "/setblock ~ ~ ~ minecraft:chest[facing=north]{Items:[{Slot:0b,id:\"minecraft:diamond\",count:1}]} replace",
+        "description": "Places a chest facing North containing a diamond."
+      },
+      {
+        "command": "/setblock 100 64 200 minecraft:stone keep",
+        "description": "Places stone only if location is currently air."
+      }
+    ],
+    "notes": [
+      "Modes: `replace` is default; `destroy` drops previous items and particles; `keep` only replaces air."
+    ],
+    "commonMistakes": [
+      "Missing square brackets `[]` for block states (e.g., `facing=north`)."
+    ],
+    "related": ["fill", "clone", "place"]
+  },
+  {
+    "name": "fill",
+    "aliases": [],
+    "category": "blocks",
+    "edition": "java",
+    "minVersion": "1.13",
+    "maxVersion": "latest",
+    "permissionLevel": 2,
+    "description": "Fills all or parts of a specified 3D cuboid region with a block.",
+    "syntax": [
+      "/fill <from> <to> <block> [destroy|hollow|keep|outline|replace [<filter>]]"
+    ],
+    "arguments": [
+      {
+        "name": "from",
+        "type": "Coordinates (x y z)",
+        "required": true,
+        "description": "First corner coordinate of cuboid volume."
+      },
+      {
+        "name": "to",
+        "type": "Coordinates (x y z)",
+        "required": true,
+        "description": "Opposite corner coordinate of cuboid volume."
+      },
+      {
+        "name": "block",
+        "type": "Block State",
+        "required": true,
+        "description": "Block to fill the region with."
+      },
+      {
+        "name": "mode",
+        "type": "Enum",
+        "required": false,
+        "description": "replace (default), destroy, keep, hollow, or outline."
+      },
+      {
+        "name": "filter",
+        "type": "Block Predicate",
+        "required": false,
+        "description": "Only used with `replace` mode to only swap matching blocks."
+      }
+    ],
+    "subcommands": [],
+    "examples": [
+      {
+        "command": "/fill ~-5 ~-1 ~-5 ~5 ~-1 ~5 minecraft:glass",
+        "description": "Creates a 11x11 glass platform below executor."
+      },
+      {
+        "command": "/fill ~-10 ~ ~-10 ~10 ~10 ~10 minecraft:stone hollow",
+        "description": "Builds a hollow stone cube room, leaving inner space as air."
+      },
+      {
+        "command": "/fill ~-20 ~-5 ~-20 ~20 ~5 ~20 minecraft:air replace minecraft:water",
+        "description": "Replaces all water blocks in a 40x40 area with air."
+      }
+    ],
+    "notes": [
+      "Hard limit of 32,768 blocks per single `/fill` execution in Java Edition."
+    ],
+    "commonMistakes": [
+      "Exceeding 32,768 blocks volume limit.",
+      "Using `outline` when wanting hollow inside air (outline keeps existing interior blocks intact; hollow replaces interior with air)."
+    ],
+    "related": ["setblock", "clone", "fillbiome"]
+  },
+  {
+    "name": "clone",
+    "aliases": [],
+    "category": "blocks",
+    "edition": "java",
+    "minVersion": "1.13",
+    "maxVersion": "latest",
+    "permissionLevel": 2,
+    "description": "Clones a 3D block region from source to destination.",
+    "syntax": [
+      "/clone <begin> <end> <destination> [replace|masked] [force|move|normal]",
+      "/clone <begin> <end> <destination> filtered <filter> [force|move|normal]"
+    ],
+    "arguments": [
+      {
+        "name": "begin",
+        "type": "Coordinates",
+        "required": true,
+        "description": "First corner of source cuboid."
+      },
+      {
+        "name": "end",
+        "type": "Coordinates",
+        "required": true,
+        "description": "Opposite corner of source cuboid."
+      },
+      {
+        "name": "destination",
+        "type": "Coordinates",
+        "required": true,
+        "description": "North-West-Bottom (lowest XYZ) corner of destination."
+      },
+      {
+        "name": "maskMode",
+        "type": "Enum",
+        "required": false,
+        "description": "replace (copies all), masked (skips source air), or filtered."
+      },
+      {
+        "name": "cloneMode",
+        "type": "Enum",
+        "required": false,
+        "description": "force (allows overlapping areas), move (erases source), normal (default)."
+      }
+    ],
+    "subcommands": [],
+    "examples": [
+      {
+        "command": "/clone ~-5 ~-1 ~-5 ~5 ~5 ~5 100 64 200",
+        "description": "Copies surrounding building to coordinates 100 64 200."
+      },
+      {
+        "command": "/clone ~ ~ ~ ~10 ~10 ~10 ~ ~15 ~ force move",
+        "description": "Moves an entire structure 15 blocks up, erasing the original."
+      }
+    ],
+    "notes": [
+      "Destination coordinate is always the minimum coordinates corner (lowest X, lowest Y, lowest Z)."
+    ],
+    "commonMistakes": [
+      "Cloning overlapping regions without specifying `force` mode."
+    ],
+    "related": ["fill", "setblock", "place"]
+  },
+  {
+    "name": "place",
+    "aliases": [],
+    "category": "blocks",
+    "edition": "java",
+    "minVersion": "1.19",
+    "maxVersion": "latest",
+    "permissionLevel": 2,
+    "description": "Places a structure, template, feature, or jigsaw pool at coordinates.",
+    "syntax": [
+      "/place feature <feature> [<pos>]",
+      "/place structure <structure> [<pos>]",
+      "/place template <template> [<pos>] [<rotation>] [<mirror>] [<integrity>] [<seed>]",
+      "/place jigsaw <pool> <target> <maxDepth> [<pos>]"
+    ],
+    "arguments": [
+      {
+        "name": "type",
+        "type": "Enum",
+        "required": true,
+        "description": "feature, structure, template, or jigsaw."
+      },
+      {
+        "name": "id",
+        "type": "Namespaced ID",
+        "required": true,
+        "description": "Registry identifier (e.g. minecraft:ancient_city, minecraft:village_plains, minecraft:oak_tree)."
+      }
+    ],
+    "subcommands": [
+      {"name": "feature", "description": "Places worldgen feature."},
+      {"name": "structure", "description": "Places full generated world structure."},
+      {"name": "template", "description": "Places structure block NBT template."}
+    ],
+    "examples": [
+      {
+        "command": "/place structure minecraft:trial_chambers ~ ~ ~",
+        "description": "Spawns a 1.21 Trial Chamber structure at player position."
+      },
+      {
+        "command": "/place feature minecraft:oak ~ ~ ~",
+        "description": "Generates a natural oak tree at current coordinates."
+      }
+    ],
+    "notes": ["Introduced in 1.19 to replace legacy structure loading commands."],
+    "commonMistakes": ["Placing massive structures that lag the game when generating millions of blocks."],
+    "related": ["clone", "locate"]
+  },
+  {
+    "name": "fillbiome",
+    "aliases": [],
+    "category": "blocks",
+    "edition": "java",
+    "minVersion": "1.19.4",
+    "maxVersion": "latest",
+    "permissionLevel": 2,
+    "description": "Changes the biome of a 3D region of the world.",
+    "syntax": [
+      "/fillbiome <from> <to> <biome> [replace <filter>]"
+    ],
+    "arguments": [
+      {
+        "name": "from",
+        "type": "Coordinates",
+        "required": true,
+        "description": "First corner coordinate."
+      },
+      {
+        "name": "to",
+        "type": "Coordinates",
+        "required": true,
+        "description": "Opposite corner coordinate."
+      },
+      {
+        "name": "biome",
+        "type": "Biome ID",
+        "required": true,
+        "description": "Namespaced biome ID (e.g. minecraft:cherry_grove, minecraft:desert, minecraft:deep_dark)."
+      }
+    ],
+    "subcommands": [],
+    "examples": [
+      {
+        "command": "/fillbiome ~-20 ~-10 ~-20 ~20 ~10 ~20 minecraft:cherry_grove",
+        "description": "Converts local biome region to Cherry Grove (changes grass/foliage color & ambient particles)."
+      }
+    ],
+    "notes": [
+      "Client might require reconnecting or moving chunks for full sky color update."
+    ],
+    "commonMistakes": ["Thinking fillbiome replaces block materials (it changes temperature, colors, and spawn rules, not block IDs)."],
+    "related": ["fill", "locate"]
+  }
+]

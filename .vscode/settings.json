@@ -1,0 +1,21 @@
+{
+    "deepseek-chat.claude.model": "",
+    "deepseek-chat.codex.provider": "OPENAI",
+    "deepseek-chat.claude.permissionMode": "default",
+    "deepseek-chat.codex.endpoint": "",
+    "deepseek-chat.claude.thinkingEnabled": true,
+    "deepseek-chat.codex.apiKey": "",
+    "deepseek-chat.claude.multiAgentEnabled": false,
+    "deepseek-chat.codex.model": "",
+    "deepseek-chat.claude.deepSeekMultiAgent": false,
+    "deepseek-chat.codex.responseLanguage": "ENGLISH",
+    "deepseek-chat.claude.thinkingDepth": "high",
+    "deepseek-chat.codex.maxThreads": 6,
+    "deepseek-chat.claude.responseLanguage": "ENGLISH",
+    "deepseek-chat.codex.maxDepth": 1,
+    "deepseek-chat.claude.endpoint": "https://api.deepseek.com",
+    "deepseek-chat.codex.multiAgentEnabled": false,
+    "deepseek-chat.claude.apiKey": "",
+    "deepseek-chat.codex.deepSeekMultiAgent": false,
+    "deepseek-chat.codex.moonBridgePort": 38440
+}

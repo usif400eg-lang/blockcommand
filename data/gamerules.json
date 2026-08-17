@@ -1,0 +1,137 @@
+[
+  {
+    "name": "keepInventory",
+    "description": "Whether players keep inventory items and experience on death.",
+    "type": "boolean",
+    "default": "false",
+    "acceptedValues": ["true", "false"],
+    "version": "1.4.2+",
+    "example": "/gamerule keepInventory true"
+  },
+  {
+    "name": "doDaylightCycle",
+    "description": "Whether the daylight cycle and time progresses.",
+    "type": "boolean",
+    "default": "true",
+    "acceptedValues": ["true", "false"],
+    "version": "1.6.1+",
+    "example": "/gamerule doDaylightCycle false"
+  },
+  {
+    "name": "doWeatherCycle",
+    "description": "Whether the weather naturally shifts between clear, rain, and thunder.",
+    "type": "boolean",
+    "default": "true",
+    "acceptedValues": ["true", "false"],
+    "version": "1.11+",
+    "example": "/gamerule doWeatherCycle false"
+  },
+  {
+    "name": "mobGriefing",
+    "description": "Whether mobs like Creepers, Endermen, and Withers can alter, break or place blocks.",
+    "type": "boolean",
+    "default": "true",
+    "acceptedValues": ["true", "false"],
+    "version": "1.4.2+",
+    "example": "/gamerule mobGriefing false"
+  },
+  {
+    "name": "doMobSpawning",
+    "description": "Whether mobs spawn naturally in the world.",
+    "type": "boolean",
+    "default": "true",
+    "acceptedValues": ["true", "false"],
+    "version": "1.4.2+",
+    "example": "/gamerule doMobSpawning false"
+  },
+  {
+    "name": "commandBlockOutput",
+    "description": "Whether command blocks notify ops in chat when executing commands.",
+    "type": "boolean",
+    "default": "true",
+    "acceptedValues": ["true", "false"],
+    "version": "1.4.2+",
+    "example": "/gamerule commandBlockOutput false"
+  },
+  {
+    "name": "sendCommandFeedback",
+    "description": "Whether feedback from player-executed commands is sent to chat.",
+    "type": "boolean",
+    "default": "true",
+    "acceptedValues": ["true", "false"],
+    "version": "1.8+",
+    "example": "/gamerule sendCommandFeedback false"
+  },
+  {
+    "name": "doImmediateRespawn",
+    "description": "Whether players respawn immediately without showing the 'You Died' screen.",
+    "type": "boolean",
+    "default": "false",
+    "acceptedValues": ["true", "false"],
+    "version": "1.15+",
+    "example": "/gamerule doImmediateRespawn true"
+  },
+  {
+    "name": "randomTickSpeed",
+    "description": "How often random block ticks happen per subchunk per game tick (crop growth, leaf decay, fire spread).",
+    "type": "integer",
+    "default": "3",
+    "acceptedValues": ["0 to 4096"],
+    "version": "1.8+",
+    "example": "/gamerule randomTickSpeed 3"
+  },
+  {
+    "name": "fallDamage",
+    "description": "Whether entities take fall damage.",
+    "type": "boolean",
+    "default": "true",
+    "acceptedValues": ["true", "false"],
+    "version": "1.19.4+",
+    "example": "/gamerule fallDamage false"
+  },
+  {
+    "name": "fireDamage",
+    "description": "Whether entities take fire and lava tick damage.",
+    "type": "boolean",
+    "default": "true",
+    "acceptedValues": ["true", "false"],
+    "version": "1.19.4+",
+    "example": "/gamerule fireDamage false"
+  },
+  {
+    "name": "drowningDamage",
+    "description": "Whether entities take drowning damage underwater.",
+    "type": "boolean",
+    "default": "true",
+    "acceptedValues": ["true", "false"],
+    "version": "1.19.4+",
+    "example": "/gamerule drowningDamage false"
+  },
+  {
+    "name": "playersSleepingPercentage",
+    "description": "Percentage of online players required to sleep in beds to skip night (0 allows 1 player).",
+    "type": "integer",
+    "default": "100",
+    "acceptedValues": ["0 to 100"],
+    "version": "1.17+",
+    "example": "/gamerule playersSleepingPercentage 0"
+  },
+  {
+    "name": "spawnRadius",
+    "description": "Radius in blocks around world spawn point where players without bed respawn randomly.",
+    "type": "integer",
+    "default": "10",
+    "acceptedValues": ["0 to 1000"],
+    "version": "1.13+",
+    "example": "/gamerule spawnRadius 0"
+  },
+  {
+    "name": "maxCommandChainLength",
+    "description": "Maximum number of command blocks that can execute in a single chain sequence tick.",
+    "type": "integer",
+    "default": "65536",
+    "acceptedValues": ["1 to 2147483647"],
+    "version": "1.9+",
+    "example": "/gamerule maxCommandChainLength 65536"
+  }
+]

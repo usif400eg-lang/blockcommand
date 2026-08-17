@@ -1,0 +1,130 @@
+[
+  {
+    "id": "minecraft:zombie",
+    "name": "Zombie",
+    "category": "hostile",
+    "health": 20,
+    "description": "Common undead hostile mob that attacks players and villagers.",
+    "summonExample": "/summon minecraft:zombie ~ ~ ~ {CanPickUpLoot:1b}"
+  },
+  {
+    "id": "minecraft:skeleton",
+    "name": "Skeleton",
+    "category": "hostile",
+    "health": 20,
+    "description": "Ranged undead hostile mob armed with a bow.",
+    "summonExample": "/summon minecraft:skeleton ~ ~ ~ {HandItems:[{id:\"minecraft:bow\",count:1},{}]}"
+  },
+  {
+    "id": "minecraft:creeper",
+    "name": "Creeper",
+    "category": "hostile",
+    "health": 20,
+    "description": "Silent explosive hostile mob that detonates when near players.",
+    "summonExample": "/summon minecraft:creeper ~ ~ ~ {powered:1b,ExplosionRadius:10b}"
+  },
+  {
+    "id": "minecraft:breeze",
+    "name": "Breeze (1.21)",
+    "category": "hostile",
+    "health": 30,
+    "description": "1.21 Trial Chamber hostile mob that leaps rapidly and shoots explosive wind charges.",
+    "summonExample": "/summon minecraft:breeze ~ ~ ~"
+  },
+  {
+    "id": "minecraft:bogged",
+    "name": "Bogged (1.21)",
+    "category": "hostile",
+    "health": 16,
+    "description": "1.21 Moss-covered skeleton variant that shoots poison arrows.",
+    "summonExample": "/summon minecraft:bogged ~ ~ ~"
+  },
+  {
+    "id": "minecraft:warden",
+    "name": "Warden",
+    "category": "hostile",
+    "health": 500,
+    "description": "Extremely lethal blind mob from the Deep Dark with sonic boom ranged attacks.",
+    "summonExample": "/summon minecraft:warden ~ ~ ~"
+  },
+  {
+    "id": "minecraft:ender_dragon",
+    "name": "Ender Dragon",
+    "category": "boss",
+    "health": 200,
+    "description": "Boss mob of The End dimension.",
+    "summonExample": "/summon minecraft:ender_dragon ~ ~ ~ {DragonPhase:0}"
+  },
+  {
+    "id": "minecraft:wither",
+    "name": "Wither",
+    "category": "boss",
+    "health": 300,
+    "description": "Three-headed player-summonable floating boss mob.",
+    "summonExample": "/summon minecraft:wither ~ ~ ~ {Invul:0}"
+  },
+  {
+    "id": "minecraft:armor_stand",
+    "name": "Armor Stand",
+    "category": "utility",
+    "health": 0,
+    "description": "Entity used to hold armor or act as invisible coordinate anchor/hologram marker.",
+    "summonExample": "/summon minecraft:armor_stand ~ ~ ~ {Invisible:1b,NoGravity:1b,CustomName:'{\"text\":\"Hologram Header\",\"color\":\"gold\"}',CustomNameVisible:1b}"
+  },
+  {
+    "id": "minecraft:marker",
+    "name": "Marker",
+    "category": "utility",
+    "health": 0,
+    "description": "Server-side non-rendered lightweight entity tag specifically designed for datapacks and command targeting.",
+    "summonExample": "/summon minecraft:marker ~ ~ ~ {Tags:[\"arena_center\"]}"
+  },
+  {
+    "id": "minecraft:block_display",
+    "name": "Block Display (1.19.4+)",
+    "category": "display",
+    "health": 0,
+    "description": "Renders a block model with arbitrary scale, rotation, transformation matrix, and interpolation.",
+    "summonExample": "/summon minecraft:block_display ~ ~ ~ {block_state:{Name:\"minecraft:diamond_block\"},transformation:{scale:[2.0f,2.0f,2.0f]}}"
+  },
+  {
+    "id": "minecraft:text_display",
+    "name": "Text Display (1.19.4+)",
+    "category": "display",
+    "health": 0,
+    "description": "Renders high-performance crisp floating billboard text in the world.",
+    "summonExample": "/summon minecraft:text_display ~ ~ ~ {text:'{\"text\":\"Welcome to the Server!\",\"color\":\"aqua\",\"bold\":true}',billboard:\"center\"}"
+  },
+  {
+    "id": "minecraft:item_display",
+    "name": "Item Display (1.19.4+)",
+    "category": "display",
+    "health": 0,
+    "description": "Renders high-performance 3D item models with transforms.",
+    "summonExample": "/summon minecraft:item_display ~ ~ ~ {item:{id:\"minecraft:netherite_sword\",count:1},billboard:\"fixed\"}"
+  },
+  {
+    "id": "minecraft:lightning_bolt",
+    "name": "Lightning Bolt",
+    "category": "utility",
+    "health": 0,
+    "description": "Strikes lightning at coordinates.",
+    "summonExample": "/summon minecraft:lightning_bolt ~ ~ ~"
+  },
+  {
+    "id": "minecraft:iron_golem",
+    "name": "Iron Golem",
+    "category": "passive",
+    "health": 100,
+    "description": "Tough defender mob that attacks hostiles.",
+    "summonExample": "/summon minecraft:iron_golem ~ ~ ~"
+  },
+  {
+    "id": "minecraft:villager",
+    "name": "Villager",
+    "category": "passive",
+    "health": 20,
+    "description": "Passive NPC capable of trading with players.",
+    "summonExample": "/summon minecraft:villager ~ ~ ~ {VillagerData:{profession:\"minecraft:weaponsmith\",level:5,type:\"minecraft:plains\"},NoAI:1b}"
+  }
+]

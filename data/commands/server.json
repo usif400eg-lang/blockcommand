@@ -1,0 +1,215 @@
+[
+  {
+    "name": "schedule",
+    "aliases": [],
+    "category": "technical",
+    "edition": "java",
+    "minVersion": "1.14",
+    "maxVersion": "latest",
+    "permissionLevel": 2,
+    "description": "Delays the execution of a function or tags for a specified duration, or runs periodically.",
+    "syntax": [
+      "/schedule function <function> <time> [append|replace]",
+      "/schedule clear <function>"
+    ],
+    "arguments": [
+      {
+        "name": "function",
+        "type": "Function ID",
+        "required": true,
+        "description": "The function to schedule."
+      },
+      {
+        "name": "time",
+        "type": "Time (ticks/s/d)",
+        "required": true,
+        "description": "Delay duration (e.g. 5s, 100t, 1d)."
+      }
+    ],
+    "subcommands": [],
+    "examples": [
+      {
+        "command": "/schedule function custom:boss_spawn 10s",
+        "description": "Schedules custom:boss_spawn to execute in 10 seconds."
+      },
+      {
+        "command": "/schedule clear custom:boss_spawn",
+        "description": "Cancels scheduled execution."
+      }
+    ],
+    "notes": ["Scheduled function runs at server root context (not as a specific player)."],
+    "commonMistakes": ["Expecting @s in scheduled functions to be a player (context is server)."],
+    "related": ["function", "return"]
+  },
+  {
+    "name": "return",
+    "aliases": [],
+    "category": "technical",
+    "edition": "java",
+    "minVersion": "1.20",
+    "maxVersion": "latest",
+    "permissionLevel": 2,
+    "description": "Immediately exits a function and returns a specific value or runs another function.",
+    "syntax": [
+      "/return <value>",
+      "/return fail",
+      "/return run <command>"
+    ],
+    "arguments": [
+      {
+        "name": "value",
+        "type": "Integer",
+        "required": true,
+        "description": "Numeric return value passed to executor."
+      }
+    ],
+    "subcommands": [],
+    "examples": [
+      {
+        "command": "/return 1",
+        "description": "Exits current function returning success 1."
+      },
+      {
+        "command": "/return run scoreboard players get @s Coins",
+        "description": "Returns current coin balance as function result."
+      }
+    ],
+    "notes": ["Introduced in 1.20 to facilitate modular datapack algorithms."],
+    "commonMistakes": ["Using return outside of function execution."],
+    "related": ["function", "execute"]
+  },
+  {
+    "name": "random",
+    "aliases": [],
+    "category": "technical",
+    "edition": "java",
+    "minVersion": "1.20.2",
+    "maxVersion": "latest",
+    "permissionLevel": 2,
+    "description": "Generates a random integer value or roll.",
+    "syntax": [
+      "/random value <range>",
+      "/random roll <range>",
+      "/random reset <sequence> [seed] [includeWorldSeed] [includeSequenceId]"
+    ],
+    "arguments": [
+      {
+        "name": "range",
+        "type": "Integer Range (min..max)",
+        "required": true,
+        "description": "Range of values (e.g. 1..100)."
+      }
+    ],
+    "subcommands": [],
+    "examples": [
+      {
+        "command": "/execute store result score @p DiceRoll run random value 1..6",
+        "description": "Rolls a 6-sided die and stores value into player's scoreboard."
+      }
+    ],
+    "notes": ["Introduced in 1.20.2 for deterministic or pseudo-random datapack mechanics."],
+    "commonMistakes": ["Using space instead of two dots `..` in range."],
+    "related": ["scoreboard", "execute"]
+  },
+  {
+    "name": "kick",
+    "aliases": [],
+    "category": "server",
+    "edition": "java",
+    "minVersion": "1.13",
+    "maxVersion": "latest",
+    "permissionLevel": 3,
+    "description": "Disconnects a player from the server with an optional reason.",
+    "syntax": [
+      "/kick <targets> [<reason>]"
+    ],
+    "arguments": [
+      {
+        "name": "targets",
+        "type": "Entity (Player)",
+        "required": true,
+        "description": "Player(s) to disconnect."
+      },
+      {
+        "name": "reason",
+        "type": "JSON Text / String",
+        "required": false,
+        "description": "Kick message displayed to the player."
+      }
+    ],
+    "subcommands": [],
+    "examples": [
+      {
+        "command": "/kick Steve \"AFK timeout exceeded\"",
+        "description": "Kicks player Steve for being AFK."
+      }
+    ],
+    "notes": ["Requires permission level 3."],
+    "commonMistakes": ["Using single quotes for JSON text."],
+    "related": ["ban", "whitelist"]
+  },
+  {
+    "name": "op",
+    "aliases": [],
+    "category": "server",
+    "edition": "java",
+    "minVersion": "1.13",
+    "maxVersion": "latest",
+    "permissionLevel": 3,
+    "description": "Grants server operator status to player.",
+    "syntax": [
+      "/op <targets>"
+    ],
+    "arguments": [
+      {
+        "name": "targets",
+        "type": "Player Name",
+        "required": true,
+        "description": "Player to promote to operator."
+      }
+    ],
+    "subcommands": [],
+    "examples": [
+      {
+        "command": "/op Steve",
+        "description": "Grants operator permissions to Steve."
+      }
+    ],
+    "notes": ["Level defaults to 4 in `server.properties`."],
+    "commonMistakes": ["Granting OP to untrusted players."],
+    "related": ["deop", "whitelist"]
+  },
+  {
+    "name": "whitelist",
+    "aliases": [],
+    "category": "server",
+    "edition": "java",
+    "minVersion": "1.13",
+    "maxVersion": "latest",
+    "permissionLevel": 3,
+    "description": "Manages server whitelist access list.",
+    "syntax": [
+      "/whitelist (on|off|list|add|remove|reload)"
+    ],
+    "arguments": [],
+    "subcommands": [
+      {"name": "on", "description": "Enables whitelist enforcement."},
+      {"name": "off", "description": "Disables whitelist."},
+      {"name": "add <targets>", "description": "Adds players to whitelist."},
+      {"name": "remove <targets>", "description": "Removes players from whitelist."}
+    ],
+    "examples": [
+      {
+        "command": "/whitelist on",
+        "description": "Enables server whitelist."
+      },
+      {
+        "command": "/whitelist add Alex",
+        "description": "Allows Alex onto whitelist."
+      }
+    ],
+    "notes": ["Operators bypass the whitelist by default."],
+    "commonMistakes": ["Forgetting to run `/whitelist reload` if editing whitelist.json manually."],
+    "related": ["kick", "ban"]
+  }
+]

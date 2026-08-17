@@ -1,0 +1,160 @@
+{
+  "selectors": [
+    {
+      "selector": "@p",
+      "name": "Nearest Player",
+      "description": "Targets the single closest player to the execution origin point.",
+      "defaultSort": "nearest",
+      "defaultLimit": 1,
+      "playerOnly": true
+    },
+    {
+      "selector": "@r",
+      "name": "Random Player",
+      "description": "Targets a single random player on the server (or matching criteria).",
+      "defaultSort": "random",
+      "defaultLimit": 1,
+      "playerOnly": true
+    },
+    {
+      "selector": "@a",
+      "name": "All Players",
+      "description": "Targets all players currently in the world/dimension, dead or alive.",
+      "defaultSort": "arbitrary",
+      "defaultLimit": "all",
+      "playerOnly": true
+    },
+    {
+      "selector": "@e",
+      "name": "All Entities",
+      "description": "Targets all entities (players, mobs, dropped items, projectiles, armor stands, etc.).",
+      "defaultSort": "arbitrary",
+      "defaultLimit": "all",
+      "playerOnly": false
+    },
+    {
+      "selector": "@s",
+      "name": "Self / Current Executor",
+      "description": "Targets the single entity executing the command. Fails if executed by command block or console without 'as'.",
+      "defaultSort": "arbitrary",
+      "defaultLimit": 1,
+      "playerOnly": false
+    },
+    {
+      "selector": "@n",
+      "name": "Nearest Entity (1.20+)",
+      "description": "Targets the single nearest entity of any type. Introduced in Java 1.20.",
+      "defaultSort": "nearest",
+      "defaultLimit": 1,
+      "playerOnly": false
+    }
+  ],
+  "arguments": [
+    {
+      "id": "type",
+      "name": "Entity Type",
+      "description": "Filters by entity type (supports negation '!' e.g. type=!player)",
+      "type": "entity_type",
+      "example": "minecraft:zombie",
+      "negatable": true
+    },
+    {
+      "id": "name",
+      "name": "Custom Name",
+      "description": "Filters by exact custom name or player username",
+      "type": "string",
+      "example": "\"Guard\"",
+      "negatable": true
+    },
+    {
+      "id": "distance",
+      "name": "Distance Range",
+      "description": "Distance radius in blocks from execution origin (min..max, ..max, min..)",
+      "type": "range",
+      "example": "..20",
+      "negatable": false
+    },
+    {
+      "id": "gamemode",
+      "name": "Gamemode",
+      "description": "Filters player gamemode (survival, creative, adventure, spectator)",
+      "type": "enum",
+      "options": ["survival", "creative", "adventure", "spectator"],
+      "example": "survival",
+      "negatable": true
+    },
+    {
+      "id": "level",
+      "name": "Experience Level",
+      "description": "Filters player XP level range",
+      "type": "range",
+      "example": "30..",
+      "negatable": false
+    },
+    {
+      "id": "limit",
+      "name": "Limit Count",
+      "description": "Maximum number of entities to select",
+      "type": "integer",
+      "example": "1",
+      "negatable": false
+    },
+    {
+      "id": "sort",
+      "name": "Sort Order",
+      "description": "Order entities before applying limit (nearest, furthest, random, arbitrary)",
+      "type": "enum",
+      "options": ["nearest", "furthest", "random", "arbitrary"],
+      "example": "nearest",
+      "negatable": false
+    },
+    {
+      "id": "tag",
+      "name": "Entity Tag",
+      "description": "Filters entities with specific /tag",
+      "type": "string",
+      "example": "vip",
+      "negatable": true
+    },
+    {
+      "id": "team",
+      "name": "Team",
+      "description": "Filters members of a scoreboard team (or team=!Red or team=)",
+      "type": "string",
+      "example": "Red",
+      "negatable": true
+    },
+    {
+      "id": "scores",
+      "name": "Scores Compound",
+      "description": "Scoreboard objective range filters",
+      "type": "scores_compound",
+      "example": "{Coins=100..,Kills=5}",
+      "negatable": false
+    },
+    {
+      "id": "dx",
+      "name": "Delta X (Cuboid volume)",
+      "description": "Width along X axis from execution point",
+      "type": "number",
+      "example": "10",
+      "negatable": false
+    },
+    {
+      "id": "dy",
+      "name": "Delta Y (Cuboid volume)",
+      "description": "Height along Y axis from execution point",
+      "type": "number",
+      "example": "5",
+      "negatable": false
+    },
+    {
+      "id": "dz",
+      "name": "Delta Z (Cuboid volume)",
+      "description": "Length along Z axis from execution point",
+      "type": "number",
+      "example": "10",
+      "negatable": false
+    }
+  ]
+}

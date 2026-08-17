@@ -1,0 +1,194 @@
+[
+  {
+    "id": "minecraft:sharpness",
+    "name": "Sharpness",
+    "maxLevel": 5,
+    "compatible": ["sword", "axe"],
+    "description": "Increases melee damage against all entities.",
+    "version": "1.0+"
+  },
+  {
+    "id": "minecraft:smite",
+    "name": "Smite",
+    "maxLevel": 5,
+    "compatible": ["sword", "axe"],
+    "description": "Increases damage dealt exclusively to undead mobs.",
+    "version": "1.0+"
+  },
+  {
+    "id": "minecraft:bane_of_arthropods",
+    "name": "Bane of Arthropods",
+    "maxLevel": 5,
+    "compatible": ["sword", "axe"],
+    "description": "Increases damage and applies slowness to spiders, cave spiders, silverfish, endermites, and bees.",
+    "version": "1.0+"
+  },
+  {
+    "id": "minecraft:knockback",
+    "name": "Knockback",
+    "maxLevel": 2,
+    "compatible": ["sword"],
+    "description": "Increases horizontal knockback dealt to targets.",
+    "version": "1.0+"
+  },
+  {
+    "id": "minecraft:fire_aspect",
+    "name": "Fire Aspect",
+    "maxLevel": 2,
+    "compatible": ["sword"],
+    "description": "Sets targets on fire when struck.",
+    "version": "1.0+"
+  },
+  {
+    "id": "minecraft:looting",
+    "name": "Looting",
+    "maxLevel": 3,
+    "compatible": ["sword"],
+    "description": "Increases mob drop amounts and rare drop chances.",
+    "version": "1.0+"
+  },
+  {
+    "id": "minecraft:sweeping_edge",
+    "name": "Sweeping Edge",
+    "maxLevel": 3,
+    "compatible": ["sword"],
+    "description": "Increases damage dealt by sword sweep attacks in Java Edition.",
+    "version": "1.11.1+"
+  },
+  {
+    "id": "minecraft:efficiency",
+    "name": "Efficiency",
+    "maxLevel": 5,
+    "compatible": ["pickaxe", "axe", "shovel", "hoe", "shears"],
+    "description": "Increases block breaking speed when using the correct tool.",
+    "version": "1.0+"
+  },
+  {
+    "id": "minecraft:silk_touch",
+    "name": "Silk Touch",
+    "maxLevel": 1,
+    "compatible": ["pickaxe", "axe", "shovel", "hoe"],
+    "description": "Causes mined blocks to drop themselves rather than their usual items (e.g. ore blocks, glass, ice).",
+    "version": "1.0+"
+  },
+  {
+    "id": "minecraft:unbreaking",
+    "name": "Unbreaking",
+    "maxLevel": 3,
+    "compatible": ["all_tools", "armor", "weapons", "fishing_rod", "elytra", "mace"],
+    "description": "Gives a chance for durability not to be consumed on use.",
+    "version": "1.0+"
+  },
+  {
+    "id": "minecraft:fortune",
+    "name": "Fortune",
+    "maxLevel": 3,
+    "compatible": ["pickaxe", "axe", "shovel", "hoe"],
+    "description": "Increases item yield from ores, crops, and gravel.",
+    "version": "1.0+"
+  },
+  {
+    "id": "minecraft:power",
+    "name": "Power",
+    "maxLevel": 5,
+    "compatible": ["bow"],
+    "description": "Increases arrow damage dealt by bows.",
+    "version": "1.0+"
+  },
+  {
+    "id": "minecraft:flame",
+    "name": "Flame",
+    "maxLevel": 1,
+    "compatible": ["bow"],
+    "description": "Turns arrows fired into flaming arrows that ignite targets and TNT.",
+    "version": "1.0+"
+  },
+  {
+    "id": "minecraft:infinity",
+    "name": "Infinity",
+    "maxLevel": 1,
+    "compatible": ["bow"],
+    "description": "Shooting regular arrows does not consume arrows from inventory.",
+    "version": "1.0+"
+  },
+  {
+    "id": "minecraft:protection",
+    "name": "Protection",
+    "maxLevel": 4,
+    "compatible": ["helmet", "chestplate", "leggings", "boots"],
+    "description": "Reduces damage taken from almost all damage sources.",
+    "version": "1.0+"
+  },
+  {
+    "id": "minecraft:fire_protection",
+    "name": "Fire Protection",
+    "maxLevel": 4,
+    "compatible": ["helmet", "chestplate", "leggings", "boots"],
+    "description": "Reduces fire and lava damage and burn duration.",
+    "version": "1.0+"
+  },
+  {
+    "id": "minecraft:feather_falling",
+    "name": "Feather Falling",
+    "maxLevel": 4,
+    "compatible": ["boots"],
+    "description": "Reduces fall damage and ender pearl teleport damage.",
+    "version": "1.0+"
+  },
+  {
+    "id": "minecraft:thorns",
+    "name": "Thorns",
+    "maxLevel": 3,
+    "compatible": ["chestplate", "armor"],
+    "description": "Deals damage back to attackers upon taking a hit.",
+    "version": "1.4.6+"
+  },
+  {
+    "id": "minecraft:respiration",
+    "name": "Respiration",
+    "maxLevel": 3,
+    "compatible": ["helmet"],
+    "description": "Extends underwater breathing time and grants chance to prevent drowning damage.",
+    "version": "1.0+"
+  },
+  {
+    "id": "minecraft:aqua_affinity",
+    "name": "Aqua Affinity",
+    "maxLevel": 1,
+    "compatible": ["helmet"],
+    "description": "Removes underwater mining speed penalty.",
+    "version": "1.0+"
+  },
+  {
+    "id": "minecraft:mending",
+    "name": "Mending",
+    "maxLevel": 1,
+    "compatible": ["all_durability_items"],
+    "description": "Repairs item durability when picking up experience orbs.",
+    "version": "1.9+"
+  },
+  {
+    "id": "minecraft:wind_burst",
+    "name": "Wind Burst (1.21)",
+    "maxLevel": 3,
+    "compatible": ["mace"],
+    "description": "1.21 Mace enchantment: Launches the attacker upward upon landing a smash attack.",
+    "version": "1.21+"
+  },
+  {
+    "id": "minecraft:density",
+    "name": "Density (1.21)",
+    "maxLevel": 5,
+    "compatible": ["mace"],
+    "description": "1.21 Mace enchantment: Increases damage per block fallen (+0.5 damage per level per block).",
+    "version": "1.21+"
+  },
+  {
+    "id": "minecraft:breach",
+    "name": "Breach (1.21)",
+    "maxLevel": 4,
+    "compatible": ["mace"],
+    "description": "1.21 Mace enchantment: Reduces the effectiveness of target armor by 15% per level.",
+    "version": "1.21+"
+  }
+]
